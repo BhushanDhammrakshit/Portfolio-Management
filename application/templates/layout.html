@@ -10,8 +10,9 @@
     <meta name="robots" content="{% block meta_robots %}noindex, nofollow{% endblock %}" />
     <link rel="canonical" href="{{ request.base_url }}" />
 
-    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png', v=2) }}" />
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.png', v=2) }}" />
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico', v=4) }}" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32.png', v=4) }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon-64.png', v=4) }}" />
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>

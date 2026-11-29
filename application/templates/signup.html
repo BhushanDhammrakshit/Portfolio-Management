@@ -2,6 +2,109 @@
 
 {% block auth_hero %}
 <style>
+    .auth-body .auth-shell {
+        max-width: 920px !important;
+        width: 100% !important;
+        grid-template-columns: 1fr !important;
+        justify-items: center !important;
+        margin: 0 auto !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        gap: 0 !important;
+    }
+    .auth-body .auth-shell > .auth-hero,
+    .auth-body .auth-shell > .trial-hero {
+        display: none !important;
+    }
+    .auth-body .auth-shell > .auth-form-area {
+        grid-column: 1 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        justify-self: center !important;
+    }
+    .auth-body .auth-form-area > div,
+    .auth-body .auth-card.auth-card-wide {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .auth-form-area > div {
+        max-width: 820px !important;
+        width: 820px !important;
+    }
+    .auth-card.auth-card-wide {
+        max-width: 820px !important;
+        width: 820px !important;
+        padding: 44px !important;
+        border-color: var(--border-strong) !important;
+        box-shadow: 0 14px 38px rgba(15, 23, 42, 0.09) !important;
+    }
+    .auth-card-wide .auth-card-header {
+        margin-bottom: 32px;
+    }
+    .auth-card-wide .auth-card-header h2 {
+        font-size: 26px !important;
+    }
+    .auth-card-wide .auth-card-header p {
+        font-size: 15px !important;
+    }
+    .auth-card-wide .auth-form .row.g-3 {
+        --bs-gutter-x: 20px;
+        --bs-gutter-y: 20px;
+    }
+    .auth-card-wide .form-control,
+    .auth-card-wide .form-select {
+        height: 52px !important;
+        min-height: 52px !important;
+        font-size: 15px !important;
+    }
+    .auth-card-wide .form-floating > label {
+        padding: 1.05rem 16px !important;
+        font-size: 15px !important;
+    }
+    .auth-card-wide .form-check {
+        line-height: 1.65;
+        margin-top: 18px !important;
+        font-size: 14px;
+        padding-left: 1.75em;
+    }
+    .auth-card-wide .form-check-input {
+        margin-left: -1.75em;
+        margin-top: 0.25em;
+    }
+    .auth-card-wide .alert {
+        line-height: 1.55;
+        padding: 16px 18px !important;
+        font-size: 14px !important;
+    }
+    .auth-card-wide .auth-submit {
+        height: 48px !important;
+        margin-top: 18px !important;
+        font-size: 15px !important;
+    }
+    .auth-card-wide .auth-divider {
+        margin: 24px 0 16px !important;
+    }
+    .auth-card-wide .auth-secondary {
+        height: 42px !important;
+        font-size: 15px !important;
+    }
+    @media (max-width: 900px) {
+        .auth-form-area > div,
+        .auth-card.auth-card-wide {
+            width: 100% !important;
+            max-width: none !important;
+        }
+    }
+    @media (max-width: 560px) {
+        .auth-card.auth-card-wide {
+            padding: 24px 18px !important;
+        }
+        .auth-card-wide .auth-form .row.g-3 {
+            --bs-gutter-y: 12px;
+        }
+    }
     .trial-hero {
         position: relative;
         display: flex; flex-direction: column;
