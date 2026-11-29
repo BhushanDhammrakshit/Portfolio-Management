@@ -637,6 +637,26 @@
     padding: var(--space-4) !important;
 }
 
+.auth-body .auth-form .form-control,
+.auth-body .auth-form .form-select,
+.auth-body .auth-form .form-control:focus,
+.auth-body .auth-form .form-select:focus {
+    color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--text-primary) !important;
+}
+
+.auth-body .auth-form .form-control::placeholder {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.auth-body .auth-form input:-webkit-autofill,
+.auth-body .auth-form input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--text-primary) !important;
+}
+
 .auth-body .auth-disclaimer {
     margin-top: var(--space-3);
     text-align: left;
