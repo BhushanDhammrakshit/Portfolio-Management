@@ -152,6 +152,7 @@
   const fmtPrice = n => window.FCFormat.currency(n,false,'Price is unavailable');
   const signCls = n => (n>0?'pos':(n<0?'neg':''));
   const signPct = n => window.FCFormat.percent(n,true,'Percentage change is unavailable');
+  const chartUrl = {{ url_for('tv_chart')|tojson }};
 
   function labelPill(label){
     const c = label==='GAP UP'?'pill-up':(label==='GAP DOWN'?'pill-dn':'pill-flat');
@@ -188,7 +189,7 @@
       const gapCls = i.label==='GAP UP' ? 'is-up' : (i.label==='GAP DOWN' ? 'is-down' : 'is-flat');
       return `
       <tr data-sym="${esc(i.symbol)}" tabindex="0">
-        <td><span class="gap-symbol">${esc(i.symbol)}<small>${esc(i.name)}</small></span></td>
+        <td><a class="gap-symbol" href="${chartUrl}?symbol=${encodeURIComponent(i.symbol)}" data-tv="${esc(i.symbol)}" title="Open ${esc(i.symbol)} chart">${esc(i.symbol)}<small>${esc(i.name)}</small></a></td>
         <td class="is-numeric">${fmtPrice(i.ltp)}</td>
         <td class="is-numeric ${signCls(i.price_chg_pct)}">${signPct(i.price_chg_pct)}</td>
         <td class="is-numeric ${signCls(i.oi_chg_pct)}">${signPct(i.oi_chg_pct)}</td>
@@ -199,8 +200,12 @@
       </tr>`;
     }).join('');
     rowsEl.querySelectorAll('tr[data-sym]').forEach(tr=>{
-      tr.addEventListener('click',()=>openDetail(tr.getAttribute('data-sym')));
+      tr.addEventListener('click',event=>{
+        if(event.target.closest('a[data-tv]')) return;
+        openDetail(tr.getAttribute('data-sym'));
+      });
       tr.addEventListener('keydown', event => {
+        if(event.target.closest('a[data-tv]')) return;
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           openDetail(tr.getAttribute('data-sym'));

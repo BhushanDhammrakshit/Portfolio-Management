@@ -2845,6 +2845,9 @@ body.sidebar-collapsed #sidebarCollapse svg { transform: none; }
 .gap-page .page-header { margin-bottom: 0; }
 .gap-table { min-width: 980px; }
 .gap-table .gap-symbol { color: var(--text-primary); font-weight: var(--fw-semibold); }
+.gap-table a.gap-symbol { display: block; text-decoration: none; }
+.gap-table a.gap-symbol:hover { color: var(--brand); text-decoration: underline; text-decoration-color: var(--brand-border); }
+.gap-table a.gap-symbol:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-sm); }
 .gap-table .gap-symbol small { display: block; color: var(--text-muted); font-size: var(--fs-caption); font-weight: var(--fw-regular); }
 .gap-predicted { font-family: var(--font-mono); font-weight: var(--fw-semibold); }
 .gap-predicted.is-up { color: var(--positive); }

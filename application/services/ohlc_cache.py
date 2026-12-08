@@ -140,6 +140,31 @@ def _rowkey_to_date(rk: str) -> Optional[date]:
         return None
 
 
+def _valid_ohlc_rows(df: Optional[pd.DataFrame]) -> pd.DataFrame:
+    """Drop rows with missing, zero, or internally inconsistent OHLC values."""
+    if df is None:
+        return pd.DataFrame()
+    if df.empty:
+        return df
+
+    cols = {str(c).lower(): c for c in df.columns}
+    required = ("open", "high", "low", "close")
+    if any(name not in cols for name in required):
+        return df.iloc[0:0]
+
+    prices = df[[cols[name] for name in required]].apply(
+        pd.to_numeric, errors="coerce"
+    )
+    prices.columns = list(required)
+    valid = (
+        prices.gt(0).all(axis=1)
+        & prices.lt(float("inf")).all(axis=1)
+        & prices["low"].le(prices[["open", "close"]].min(axis=1))
+        & prices["high"].ge(prices[["open", "close"]].max(axis=1))
+    )
+    return df.loc[valid]
+
+
 # ── Read ──────────────────────────────────────────────────────────────
 def _load(symbol: str, start: date, end: date) -> Optional[pd.DataFrame]:
     """Return a DataFrame of cached candles in ``[start, end]`` (inclusive),
@@ -173,13 +198,14 @@ def _load(symbol: str, start: date, end: date) -> Optional[pd.DataFrame]:
     if not rows:
         return pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"])
     df = pd.DataFrame(rows).sort_values("Date").set_index("Date")
-    return df[["Open", "High", "Low", "Close", "Volume"]]
+    return _valid_ohlc_rows(df[["Open", "High", "Low", "Close", "Volume"]])
 
 
 # ── Write ─────────────────────────────────────────────────────────────
 def _save(symbol: str, df: pd.DataFrame) -> int:
     """Upsert every closed row (i.e. excluding today) into the table.
     Returns count of rows written."""
+    df = _valid_ohlc_rows(df)
     if df is None or df.empty:
         return 0
     client = _ensure_client()
