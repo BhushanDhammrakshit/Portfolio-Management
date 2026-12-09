@@ -490,6 +490,7 @@
     {% block head_extra %}{% endblock %}
 </head>
 <body class="auth-body" data-theme="light">
+    {% include "_meta_pixel.html" %}
     <header class="auth-topbar">
         <a href="/" class="auth-brand">
             <span class="brand-mark"><img src="{{ url_for('static', filename='logo.png', v=2) }}" alt="" /></span>
