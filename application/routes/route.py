@@ -35,14 +35,14 @@ def login_required(view):
 
 # Endpoints a logged-in user may reach before choosing a persona.
 _PERSONA_EXEMPT_ENDPOINTS = {
-    "choose_persona", "set_persona", "logout", "static",
+    "choose_persona", "set_persona", "logout", "auth_intro", "static",
     "verify_email", "verify_email_resend", "verify_email_cancel",
     "accept_terms", "submit_terms",
 }
 
 # Endpoints a logged-in user may reach before accepting the Terms & Disclaimer.
 _TERMS_EXEMPT_ENDPOINTS = {
-    "accept_terms", "submit_terms", "logout", "static",
+    "accept_terms", "submit_terms", "logout", "auth_intro", "static",
     "verify_email", "verify_email_resend", "verify_email_cancel",
 }
 
@@ -178,6 +178,12 @@ def _fetch_user_stocks(user_id):
 
 # ---------- Auth ----------
 
+@app.route("/auth-intro")
+@login_required
+def auth_intro():
+    return render_template("authIntro.html", destination=url_for("home"))
+
+
 @app.route("/")
 def index():
     if "email" in session:
@@ -287,7 +293,7 @@ def logIn():
                     "ua": (request.headers.get("User-Agent") or "")[:200],
                     "utm": request.args.get("utm_source", ""),
                 })
-                return redirect(url_for("home"))
+                return redirect(url_for("auth_intro"))
             return render_template("login.html",
                                    error="Invalid email or password.")
         except ResourceNotFoundError:
@@ -512,7 +518,7 @@ def verify_email():
             track_event(session.get("user_id", ""), "email_verified")
             _send_welcome_email(session.get("user_id", ""), session.get("name", ""), pending_email)
             flash("Email verified \u2014 welcome aboard!", "success")
-            return redirect(url_for("home"))
+            return redirect(url_for("auth_intro"))
         return render_template("verifyEmail.html",
                                email=pending_email, error=info)
 

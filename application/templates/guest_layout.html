@@ -415,6 +415,54 @@
         }
         .auth-form .form-control:focus,
         .auth-form .form-select:focus { border-color: var(--brand) !important; box-shadow: var(--focus-ring) !important; }
+        .auth-form .auth-field-label {
+            display: block;
+            margin: 0 0 6px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.25;
+        }
+        .auth-form .auth-input-box {
+            display: flex;
+            align-items: center;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background: var(--bg-surface);
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .auth-form .auth-input-box:focus-within {
+            border-color: var(--brand);
+            box-shadow: var(--focus-ring);
+        }
+        .auth-form .auth-input-box .form-control {
+            flex: 1;
+            min-width: 0;
+            height: 42px !important;
+            min-height: 42px !important;
+            margin: 0;
+            padding: 0 4px !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            font-size: 14px !important;
+        }
+        .auth-form .auth-input-box .form-control:focus {
+            border: 0 !important;
+            box-shadow: none !important;
+            outline: 0;
+        }
+        .auth-form .auth-input-box .password-toggle {
+            position: static;
+            flex: 0 0 32px;
+            width: 32px;
+            height: 32px;
+            transform: none;
+            padding: 6px;
+        }
         .auth-form .form-floating > .form-control,
         .auth-form .form-floating > .form-select,
         .auth-form .form-floating > .form-control:focus,

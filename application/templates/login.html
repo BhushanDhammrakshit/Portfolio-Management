@@ -3,6 +3,26 @@
 <style>
 .auth-forgot-link{font-size:.85rem;color:#C7CAFF;font-weight:600;text-decoration:none}
 .auth-forgot-link:hover{color:#fff;text-decoration:underline}
+@media (max-width:900px){
+    .auth-body .auth-shell{
+        display:flex !important;
+        flex-direction:column;
+        justify-content:center;
+        min-height:calc(100vh - var(--header-height)) !important;
+        min-height:calc(100dvh - var(--header-height)) !important;
+    }
+    .auth-body .auth-form-area{
+        display:flex !important;
+        flex:1;
+        align-items:center;
+        justify-content:center;
+        width:100%;
+    }
+    .auth-body .auth-form-area>div{
+        width:100%;
+        margin:auto;
+    }
+}
 </style>
 <div class="auth-card">
     <div class="auth-card-header">
@@ -15,14 +35,18 @@
     {% endif %}
 
     <form method="POST" action="{{ url_for('logIn') }}" class="auth-form" novalidate>
-        <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required autofocus />
-            <label for="email"><i class="fa-solid fa-envelope me-1"></i> Email</label>
+        <div class="login-field mb-3">
+            <label class="auth-field-label" for="email">Email</label>
+            <div class="auth-input-box">
+                <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required autofocus />
+            </div>
         </div>
-        <div class="form-floating mb-2 password-field">
-            <input type="password" class="form-control" id="password" name="password" placeholder="Password" required />
-            <label for="password"><i class="fa-solid fa-lock me-1"></i> Password</label>
-            <button type="button" class="password-toggle" onclick="(function(b){var i=document.getElementById('password');var on=i.type==='password';i.type=on?'text':'password';b.innerHTML=on?'<i class=\'fa-solid fa-eye-slash\'></i>':'<i class=\'fa-solid fa-eye\'></i>';})(this)" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+        <div class="login-field mb-2 password-field">
+            <label class="auth-field-label" for="password">Password</label>
+            <div class="auth-input-box">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required />
+                <button type="button" class="password-toggle" onclick="(function(b){var i=document.getElementById('password');var on=i.type==='password';i.type=on?'text':'password';b.innerHTML=on?'<i class=\'fa-solid fa-eye-slash\'></i>':'<i class=\'fa-solid fa-eye\'></i>';})(this)" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+            </div>
         </div>
         <button type="submit" class="btn btn-primary auth-submit">Sign in <i class="fa-solid fa-arrow-right ms-1"></i></button>
     </form>
