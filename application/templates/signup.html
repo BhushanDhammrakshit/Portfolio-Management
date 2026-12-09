@@ -3,14 +3,19 @@
 {% block auth_hero %}
 <style>
     .auth-body .auth-shell {
-        max-width: 920px !important;
-        width: 100% !important;
-        grid-template-columns: 1fr !important;
-        justify-items: center !important;
-        margin: 0 auto !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: safe center !important;
+        align-items: center !important;
+        max-width: none !important;
+        width: 100vw !important;
+        min-height: calc(100vh - var(--header-height)) !important;
+        min-height: calc(100dvh - var(--header-height)) !important;
+        margin: 0 !important;
         gap: 0 !important;
+    }
+    .auth-body .auth-disclaimer {
+        display: none !important;
     }
     .auth-body .auth-shell > .auth-hero,
     .auth-body .auth-shell > .trial-hero {
@@ -19,10 +24,15 @@
     .auth-body .auth-shell > .auth-form-area {
         grid-column: 1 !important;
         width: 100% !important;
+        max-width: none !important;
         display: flex !important;
         justify-content: center !important;
         align-items: center !important;
         justify-self: center !important;
+    }
+    .auth-body .auth-shell > .auth-form-area > div {
+        width: 100% !important;
+        max-width: 820px !important;
     }
     .auth-body .auth-form-area > div,
     .auth-body .auth-card.auth-card-wide {
@@ -53,14 +63,66 @@
         --bs-gutter-x: 20px;
         --bs-gutter-y: 20px;
     }
+    .signup-field-label {
+        display: block;
+        margin: 0 0 6px;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.25;
+        text-align: left;
+    }
+    .signup-input-box {
+        display: flex;
+        align-items: center;
+        height: 52px;
+        padding: 0 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .04);
+        transition: border-color .15s, box-shadow .15s;
+    }
+    .signup-input-box:focus-within {
+        border-color: var(--brand);
+        box-shadow: var(--focus-ring);
+    }
+    .signup-input-box > i {
+        flex: 0 0 18px;
+        color: var(--text-muted);
+        text-align: center;
+    }
+    .auth-card-wide .signup-input-box .form-control,
+    .auth-card-wide .signup-input-box .form-select {
+        flex: 1;
+        min-width: 0;
+        height: 50px !important;
+        min-height: 0 !important;
+        margin-left: 8px;
+        padding: 0 4px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        font-size: 15px !important;
+    }
+    .auth-card-wide .signup-input-box .form-control:focus,
+    .auth-card-wide .signup-input-box .form-select:focus {
+        border: 0 !important;
+        box-shadow: none !important;
+        outline: 0;
+    }
+    .auth-body .auth-form .signup-input-box .form-control::placeholder {
+        color: var(--text-muted) !important;
+        -webkit-text-fill-color: var(--text-muted) !important;
+        opacity: .75;
+    }
+    .signup-input-box select.form-select {
+        cursor: pointer;
+    }
     .auth-card-wide .form-control,
     .auth-card-wide .form-select {
         height: 52px !important;
         min-height: 52px !important;
-        font-size: 15px !important;
-    }
-    .auth-card-wide .form-floating > label {
-        padding: 1.05rem 16px !important;
         font-size: 15px !important;
     }
     .auth-card-wide .form-check {
@@ -195,52 +257,73 @@
         <form method="POST" action="{{ url_for('signup') }}" class="auth-form" novalidate>
             <div class="row g-3">
                 <div class="col-md-6">
-                    <div class="form-floating">
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Full name" required />
-                        <label for="name"><i class="fa-solid fa-user me-1"></i> Full name</label>
+                    <div class="signup-field">
+                        <label class="signup-field-label" for="name">Full name</label>
+                        <div class="signup-input-box">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required />
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="form-floating">
-                        <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required />
-                        <label for="phone"><i class="fa-solid fa-phone me-1"></i> Phone (10 digits)</label>
+                    <div class="signup-field">
+                        <label class="signup-field-label" for="phone">Phone (10 digits)</label>
+                        <div class="signup-input-box">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10}" placeholder="Enter your 10-digit number" required />
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="form-floating">
-                        <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required />
-                        <label for="email"><i class="fa-solid fa-envelope me-1"></i> Email</label>
+                    <div class="signup-field">
+                        <label class="signup-field-label" for="email">Email</label>
+                        <div class="signup-input-box">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required />
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="form-floating">
-                        <input type="password" class="form-control" id="password" name="password" placeholder="Password" minlength="6" required />
-                        <label for="password"><i class="fa-solid fa-lock me-1"></i> Password (min 6 chars)</label>
+                    <div class="signup-field">
+                        <label class="signup-field-label" for="password">Password (min 6 chars)</label>
+                        <div class="signup-input-box">
+                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" minlength="6" required />
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="form-floating">
-                        <select class="form-select" id="gender" name="gender" required>
-                            <option value="" disabled selected>Select</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                            <option value="Other">Other</option>
-                        </select>
-                        <label for="gender"><i class="fa-solid fa-venus-mars me-1"></i> Gender</label>
+                    <div class="signup-field">
+                        <label class="signup-field-label" for="gender">Gender</label>
+                        <div class="signup-input-box">
+                            <i class="fa-solid fa-venus-mars" aria-hidden="true"></i>
+                            <select class="form-select" id="gender" name="gender" required>
+                                <option value="" disabled selected>Select your gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="form-floating">
-                        <input type="text" class="form-control" id="location" name="location" placeholder="City" required />
-                        <label for="location"><i class="fa-solid fa-location-dot me-1"></i> City</label>
+                    <div class="signup-field">
+                        <label class="signup-field-label" for="location">City</label>
+                        <div class="signup-input-box">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <input type="text" class="form-control" id="location" name="location" placeholder="Enter your city" required />
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="mt-2">
-                <div class="form-floating">
-                    <input type="text" class="form-control" id="ref" name="ref" placeholder="Referral code (optional)"
-                           value="{{ request.args.get('ref', '') }}" />
-                    <label for="ref"><i class="fa-solid fa-user-plus me-1"></i> Referral code (optional)</label>
+            <div class="mt-3">
+                <div class="signup-field">
+                    <label class="signup-field-label" for="ref">Referral code (optional)</label>
+                    <div class="signup-input-box">
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        <input type="text" class="form-control" id="ref" name="ref" placeholder="Enter referral code (optional)"
+                               value="{{ request.args.get('ref', '') }}" />
+                    </div>
                 </div>
             </div>
 

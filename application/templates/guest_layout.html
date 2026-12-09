@@ -226,7 +226,7 @@
             color:#C7CAFF !important;
             opacity:1 !important;
             background:transparent !important;
-            transform:scale(.78) translateY(-.55rem) translateX(.15rem) !important;
+            transform:scale(.78) translateY(-1.25rem) translateX(.15rem) !important;
         }
         .auth-form input:-webkit-autofill,
         .auth-form input:-webkit-autofill:focus{
@@ -490,6 +490,7 @@
     {% block head_extra %}{% endblock %}
 </head>
 <body class="auth-body" data-theme="light">
+    {% include "_meta_pixel.html" %}
     <header class="auth-topbar">
         <a href="/" class="auth-brand">
             <span class="brand-mark"><img src="{{ url_for('static', filename='logo.png', v=2) }}" alt="" /></span>

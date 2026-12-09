@@ -1422,9 +1422,44 @@ def tv_ohlc():
     yahoo_sym = sym if "." in sym else f"{sym}.NS"
 
     try:
-        df = market_data.get_history(yahoo_sym, days=days, interval=yf_interval)
+        # Daily chart requests must bypass the persistent OHLC cache so an
+        # upstream outage cannot make the chart look current with stale bars.
+        df = market_data.get_history(
+            yahoo_sym,
+            days=days,
+            interval=yf_interval,
+            fresh=(tf == "D"),
+        )
     except Exception as exc:
         return jsonify({"ok": False, "error": f"fetch failed: {exc}"}), 502
+
+    if tf == "W" and (df is None or getattr(df, "empty", True)):
+        # Some providers (including Dhan) do not expose weekly candles.
+        # Aggregate fresh daily candles as a fallback.
+        try:
+            daily = market_data.get_history(
+                yahoo_sym, days=days, interval="1d", fresh=True
+            )
+        except Exception as exc:
+            return jsonify({"ok": False, "error": f"weekly fallback failed: {exc}"}), 502
+
+        if daily is not None and not daily.empty:
+            daily_cols = {str(c).lower(): c for c in daily.columns}
+            required = ("open", "high", "low", "close")
+            if all(name in daily_cols for name in required):
+                rename = {daily_cols[name]: name.title() for name in required}
+                if "volume" in daily_cols:
+                    rename[daily_cols["volume"]] = "Volume"
+                weekly = daily.rename(columns=rename)
+                if "Volume" not in weekly.columns:
+                    weekly["Volume"] = 0
+                df = weekly.resample("W-FRI").agg({
+                    "Open": "first",
+                    "High": "max",
+                    "Low": "min",
+                    "Close": "last",
+                    "Volume": "sum",
+                }).dropna(subset=["Open", "High", "Low", "Close"])
 
     if df is None or getattr(df, "empty", True):
         return jsonify({"ok": False, "error": "no data for symbol"}), 404
