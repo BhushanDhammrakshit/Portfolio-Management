@@ -487,10 +487,11 @@
         }
     </style>
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/phase6.css') }}" />
+    {% include "_meta_pixel.html" %}
     {% block head_extra %}{% endblock %}
 </head>
 <body class="auth-body" data-theme="light">
-    {% include "_meta_pixel.html" %}
+    {% include "_meta_pixel_noscript.html" %}
     <header class="auth-topbar">
         <a href="/" class="auth-brand">
             <span class="brand-mark"><img src="{{ url_for('static', filename='logo.png', v=2) }}" alt="" /></span>

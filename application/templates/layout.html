@@ -31,10 +31,11 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/markets.css') }}" />
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/phase6.css') }}" />
     <script src="{{ url_for('static', filename='Scripts/design-system/formatters.js') }}"></script>
+    {% include "_meta_pixel.html" %}
     {% block head_extra %}{% endblock %}
 </head>
 <body class="app-body{% if title == 'Market Radar' %} market-radar-body{% endif %}">
-{% include "_meta_pixel.html" %}
+{% include "_meta_pixel_noscript.html" %}
 <script>
 // Resolve the saved theme before first paint so there is no flash.
 (function(){

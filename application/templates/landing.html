@@ -44,9 +44,10 @@
       "url": {{ request.url_root|tojson }}
     }
     </script>
+    {% include "_meta_pixel.html" %}
 </head>
 <body class="landing-page">
-    {% include "_meta_pixel.html" %}
+    {% include "_meta_pixel_noscript.html" %}
     <a class="skip-link" href="#main-content">Skip to content</a>
     {{ LandingNav(url_for('signup'), url_for('logIn')) }}
     {{ MarketTicker() }}
