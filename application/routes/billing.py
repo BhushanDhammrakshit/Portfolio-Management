@@ -300,7 +300,17 @@ def verify_checkout():
     if not _activate_paid_plan_from_meta(meta):
         return jsonify({"ok": False, "error": "Could not activate your plan."}), 500
 
-    return jsonify({"ok": True, "message": "Payment verified and plan activated."})
+    try:
+        value = int(payment.get("amount")) / 100
+    except (TypeError, ValueError):
+        value = None
+
+    return jsonify({
+        "ok": True,
+        "message": "Payment verified and plan activated.",
+        "value": value,
+        "currency": (payment.get("currency") or "INR").upper(),
+    })
 
 
 @billing_bp.route("/billing/webhook", methods=["POST"])

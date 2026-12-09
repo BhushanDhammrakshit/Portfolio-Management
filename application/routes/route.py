@@ -262,6 +262,7 @@ def logIn():
                     session["pending_verify_email"] = user.get("Email", email)
                     session["pending_verify_user_id"] = user.get("RowKey", "")
                     session["pending_verify_name"] = user.get("UserName", "")
+                    session["_meta_pixel_event_after_verification"] = "Login"
                     # Send a fresh code
                     verification.start(
                         email=user.get("Email", email),
@@ -276,6 +277,7 @@ def logIn():
                 session["persona"] = (user.get("Persona") or "") or None
                 session["terms_accepted"] = bool(user.get("TermsAccepted"))
                 session["just_logged_in"] = True
+                session["_meta_pixel_event"] = "Login"
                 try:
                     user["LastLoginOn"] = datetime.utcnow().isoformat()
                     user_table_client.update_entity(entity=user, mode=UpdateMode.MERGE)
@@ -425,6 +427,7 @@ def signup():
             session["pending_verify_email"] = email
             session["pending_verify_user_id"] = entity["RowKey"]
             session["pending_verify_name"] = name
+            session["_meta_pixel_event_after_verification"] = "CompleteRegistration"
             ok, info = verification.start(
                 email=email, user_id=entity["RowKey"], name=name)
             if not ok:
@@ -449,6 +452,7 @@ def signup():
 @app.route("/logout")
 def logout():
     session.clear()
+    session["_meta_pixel_event"] = "Logout"
     return redirect(url_for("logIn"))
 
 
@@ -501,6 +505,10 @@ def verify_email():
             # New signups accept the Terms & Disclaimer during registration.
             session["terms_accepted"] = True
             session["just_logged_in"] = True
+            meta_pixel_event = session.pop(
+                "_meta_pixel_event_after_verification", None)
+            if meta_pixel_event in {"Login", "CompleteRegistration"}:
+                session["_meta_pixel_event"] = meta_pixel_event
             track_event(session.get("user_id", ""), "email_verified")
             _send_welcome_email(session.get("user_id", ""), session.get("name", ""), pending_email)
             flash("Email verified \u2014 welcome aboard!", "success")
@@ -527,6 +535,7 @@ def verify_email_cancel():
     for k in ("pending_verify_email", "pending_verify_user_id",
               "pending_verify_name"):
         session.pop(k, None)
+    session.pop("_meta_pixel_event_after_verification", None)
     return redirect(url_for("logIn"))
 
 

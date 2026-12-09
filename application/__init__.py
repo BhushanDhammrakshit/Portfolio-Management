@@ -189,6 +189,8 @@ def _inject_globals():
                          (os.getenv("ADMIN_EMAILS") or "").split(",") if e.strip()}
         _is_admin = (not _admin_emails) or session["email"].lower() in _admin_emails
 
+    meta_pixel_event = session.pop("_meta_pixel_event", None)
+
     return {
         "current_user": {
             "name": session.get("name"),
@@ -202,6 +204,7 @@ def _inject_globals():
         "has_elite": _rank >= 2,
         "on_trial": _on_trial,
         "trial_days_remaining": _trial_days,
+        "meta_pixel_event": meta_pixel_event,
         "user_persona": get_persona(_persona_id),
         "persona_groups": persona_groups(_persona_id),
         "all_personas": PERSONAS,

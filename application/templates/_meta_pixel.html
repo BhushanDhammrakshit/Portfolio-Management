@@ -10,5 +10,13 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1408820994448036');
 fbq('track', 'PageView');
+{% if meta_pixel_event == 'Login' %}
+fbq('trackCustom', 'Login');
+{% elif meta_pixel_event == 'Logout' %}
+fbq('trackCustom', 'Logout');
+{% elif meta_pixel_event == 'CompleteRegistration' %}
+fbq('track', 'CompleteRegistration');
+fbq('track', 'StartTrial');
+{% endif %}
 </script>
 <!-- End Meta Pixel Code -->

@@ -1,5 +1,13 @@
 {% extends "layout.html" %}
 {% block content %}
+<script>
+    if (typeof window.fbq === 'function') {
+        window.fbq('track', 'ViewContent', {
+            content_name: 'Plans and Billing',
+            content_category: 'subscription'
+        });
+    }
+</script>
 <style>
 .bill-hero{padding:24px 28px;border-radius:14px;background:linear-gradient(135deg,#1e293b 0%,#312e81 50%,#4c1d95 100%);color:#f8fafc;margin-bottom:18px}
 .bill-hero h1{font-size:2.5rem;font-weight:800;margin:0 0 4px}
@@ -379,6 +387,12 @@
                     prefill: j.prefill || {},
                     theme: { color: '#4f46e5' },
                     handler: async function (resp) {
+                        if (typeof window.fbq === 'function') {
+                            window.fbq('track', 'AddPaymentInfo', {
+                                content_name: j.plan_name || plan,
+                                content_category: 'subscription'
+                            });
+                        }
                         const v = await verifyCheckout({
                             razorpay_order_id: resp.razorpay_order_id,
                             razorpay_payment_id: resp.razorpay_payment_id,
@@ -388,6 +402,17 @@
                             coupon,
                         });
                         if (v.ok) {
+                            if (typeof window.fbq === 'function') {
+                                const subscribeParams = {};
+                                if (v.value !== null && v.value !== undefined &&
+                                    Number.isFinite(Number(v.value)) && v.currency) {
+                                    subscribeParams.value = Number(v.value);
+                                    subscribeParams.currency = v.currency;
+                                }
+                                window.fbq('track', 'Subscribe', subscribeParams, {
+                                    eventID: resp.razorpay_payment_id,
+                                });
+                            }
                             appAlert('Payment successful. Your plan has been activated.');
                             window.location.reload();
                         } else {
@@ -398,6 +423,15 @@
                 if (typeof Razorpay === 'undefined') {
                     appAlert('Razorpay SDK did not load. Check internet or CSP settings.');
                     return;
+                }
+                if (typeof window.fbq === 'function') {
+                    window.fbq('track', 'InitiateCheckout', {
+                        value: Number(j.amount) / 100,
+                        currency: j.currency || 'INR',
+                        content_name: j.plan_name || plan,
+                        content_category: 'subscription',
+                        num_items: 1
+                    });
                 }
                 const rz = new Razorpay(opts);
                 rz.on('payment.failed', function (response) {

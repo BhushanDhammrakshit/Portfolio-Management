@@ -220,8 +220,10 @@
             color: var(--text-primary) !important; border-radius: 6px !important; font-size: 13px !important;
         }
     </style>
+    {% include "_meta_pixel.html" %}
 </head>
 <body>
+    {% include "_meta_pixel_noscript.html" %}
     <header class="op-topbar">
         <a href="/home" class="op-brand">
             <span class="mark"><img src="{{ url_for('static', filename='logo.png', v=2) }}" alt="" /></span>
