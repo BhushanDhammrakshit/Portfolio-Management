@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% if title %}{{ title }} · Finance Candle{% else %}Finance Candle{% endif %}</title>
-    <meta name="description" content="{% block meta_description %}Sign in to Finance Candle — AI-powered portfolio and trading analytics for the Indian markets.{% endblock %}" />
+    <meta name="description" content="{% block meta_description %}Sign in to Finance Candle — Indian market analytics, educational tools, and portfolio data insights.{% endblock %}" />
     <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}" />
-    <link rel="canonical" href="{{ request.base_url }}" />
+    <link rel="canonical" href="{{ public_site_url }}{{ request.path }}" />
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico', v=4) }}" sizes="16x16 32x32 48x48 64x64" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32.png', v=4) }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon-64.png', v=4) }}" />

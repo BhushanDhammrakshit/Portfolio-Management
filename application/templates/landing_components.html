@@ -40,13 +40,14 @@
 <section class="hero-section section-pad" id="top" aria-labelledby="hero-title">
     <div class="container-x hero-grid">
         <div class="hero-copy">
-            <p class="eyebrow">Market analytics for Indian traders</p>
-            <h1 id="hero-title">Market analysis built for day and swing traders</h1>
-            <p class="hero-subtitle">Use market scanners, technical analysis, options analytics and portfolio risk metrics in one workspace.</p>
+            <p class="eyebrow">Market analytics and research tools for Indian markets</p>
+            <h1 id="hero-title">Explore Indian market data and portfolio analytics</h1>
+            <p class="hero-subtitle">Screen stocks with technical indicators, review NIFTY options data, and understand portfolio allocation and risk in one workspace.</p>
             <div class="hero-actions">
             <form action="{{ signup_url }}" method="get">{{ Button('Get started free', 'primary', 'large', 'submit') }}</form>
                 <a class="ds-button ds-button-secondary ds-button-large" href="#features">See features</a>
             </div>
+            <p class="hero-disclaimer">Analytics and AI-generated outputs are informational and educational—not personalised investment advice or recommendations. Investments in securities markets are subject to market risks.</p>
         </div>
         <div class="product-frame">
             <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>Dashboard preview</b></div>
@@ -135,7 +136,7 @@
 <section class="content-section section-pad" id="features" aria-labelledby="features-title">
     <div class="container-x">
         <div class="section-heading">
-            <h2 id="features-title">Tools for different trading workflows</h2>
+            <h2 id="features-title">Market analysis workflows</h2>
             <p class="section-subtitle">Explore the screens and analytics available in financeCandle.</p>
         </div>
         {% set tabs = [
@@ -147,24 +148,24 @@
         <div data-tablist>{{ Tabs(tabs, 'Trader workflow') }}</div>
         {% for tab in [
             {'id': 'day-trading', 'title': 'Intraday Scanner', 'icon': 'scan-search', 'active': true, 'features': [
-                ('Intraday Scanner', 'Scan 25, 50, 100 or all 112 liquid NSE stocks with RSI, MACD, EMA crossover and VWAP on 15-minute bars.'),
-                ('Intraday tool suite', 'ORB, relative-volume heatmap, pre-market gappers, pivot confluence, momentum bursts, index basis and sector rotation.'),
+                ('Intraday Scanner', 'Screen 25, 50, 100 or all 112 liquid NSE stocks using RSI, MACD, EMA crossover and VWAP observations on 15-minute bars.'),
+                ('Intraday tool suite', 'Review ORB data, relative-volume heatmaps, pre-market activity, pivot levels, momentum measurements, index basis and sector rotation.'),
                 ('Market Pulse', 'Market breadth, gainers and losers, plus NSE announcements, corporate actions and board meetings.')
             ]},
             {'id': 'swing-trading', 'title': 'Swing Tools', 'icon': 'line-chart', 'active': false, 'features': [
-                ('Swing Tools', 'Breakouts from consolidation, relative strength vs NIFTY, chart patterns, 52-week-high proximity and pocket pivots.'),
-                ('Swing scanner', 'Looks for Stage-2 uptrends, VCP setups, relative-strength leadership and pivot breakouts on volume.'),
-                ('Sector rotation', 'Relative Rotation Graph with Leading, Weakening, Lagging and Improving quadrants.')
+                ('Swing Trading Analytics', 'Review consolidation patterns, relative strength vs NIFTY, chart patterns, 52-week-high proximity and pocket pivots.'),
+                ('Stage-2 and VCP analysis', 'Screen for Stage-2 trends, VCP patterns, relative-strength observations and volume context.'),
+                ('Sector rotation', 'Explore relative rotation across Leading, Weakening, Lagging and Improving quadrants.')
             ]},
             {'id': 'options', 'title': 'Options Analytics', 'icon': 'bar-chart', 'active': false, 'features': [
-                ('Option chain', 'NIFTY 50 open-interest ladder with PCR and max-pain, plus support and resistance from peak OI.'),
-                ('Pre-open analysis', 'Option-chain bias captured before 09:15 and compared with the actual NIFTY open.'),
-                ('F&O Market Insights', 'Historical opening gaps, open-interest changes, PCR, volume and volatility data for F&O research.')
+                ('NIFTY options analytics', 'Review the option chain, Open Interest (OI), Put-Call Ratio (PCR), Max Pain, and options Greeks as market data.'),
+                ('Pre-open Market Data Analysis', 'Explore historical and statistical analysis of pre-open market data. Outputs are estimates or analytical observations, not guaranteed predictions or trading signals.'),
+                ('Options research', 'Review opening-gap history, OI changes, PCR, volume and volatility data for informational research.')
             ]},
             {'id': 'portfolio-analytics', 'title': 'Advanced Metrics', 'icon': 'briefcase', 'active': false, 'features': [
-                ('Portfolio analysis', 'Holdings, P/L, sector allocation and AI commentary on a single position or the whole portfolio.'),
-                ('Advanced Metrics', 'Sharpe, Sortino, Treynor and Calmar ratios, beta vs NIFTY 50, VaR / CVaR, drawdown and stress scenarios.'),
-                ('Watchlist and alerts', 'Grouped watchlists plus price, %-change, volume and RSI alerts evaluated on every refresh.')
+                ('Portfolio analysis', 'Review holdings, historical performance, sector exposure and concentration, with informational explanations of portfolio metrics.'),
+                ('Advanced Metrics', 'Explore Sharpe, Sortino, Treynor and Calmar ratios, beta vs NIFTY 50, VaR / CVaR, drawdown and stress scenarios.'),
+                ('Watchlist and alerts', 'Organise watchlists and set user-defined price, percentage-change, volume and RSI alerts.')
             ]}
         ] %}
         <div class="feature-panel" id="{{ tab.id }}" role="tabpanel" aria-label="{{ tab.title }} panel" {% if not tab.active %}hidden{% endif %}>
@@ -181,7 +182,7 @@
                 {% if tab.id == 'day-trading' %}
                 <img class="product-screenshot" src="{{ url_for('static', filename='images/landing/intraday-preview.svg') }}" alt="Illustrative intraday scanner with sample NSE signals, RSI values, and volume data." width="1200" height="660" loading="lazy" />
                 {% elif tab.id == 'swing-trading' %}
-                <img class="product-screenshot" src="{{ url_for('static', filename='images/landing/swing-preview.svg') }}" alt="Illustrative swing tools screen with fictional breakout candidates and setup scores." width="1200" height="660" loading="lazy" />
+                <img class="product-screenshot" src="{{ url_for('static', filename='images/landing/swing-preview.svg') }}" alt="Illustrative swing analytics screen showing fictional sample data and technical observations." width="1200" height="660" loading="lazy" />
                 {% elif tab.id == 'options' %}
                 <img class="product-screenshot" src="{{ url_for('static', filename='images/landing/options-preview.svg') }}" alt="Illustrative NIFTY option-chain analytics with sample open interest, PCR, and max pain values." width="1200" height="660" loading="lazy" />
                 {% else %}
@@ -205,43 +206,43 @@
             {% for item in [
                 {
                     'title': 'Intraday Scanner', 'icon': 'scan-search',
-                    'summary': 'Rank the strongest intraday setups across the tracked NSE universe.',
-                    'detail': 'Pick a scan size of 25, 50, 100 or the full 112-name liquid universe. Each pass ranks 15-minute-bar setups with RSI, MACD, EMA crossover and VWAP, and every result opens a detail view with the signals behind its score.',
-                    'points': ['Tiers: 25 / 50 / 100 / 112 stocks', 'RSI · MACD · EMA crossover · VWAP', 'Per-stock signal detail and past scans'],
+                    'summary': 'Screen stocks using technical indicators and market data.',
+                    'detail': 'Choose a scan size of 25, 50, 100 or the full 112-name liquid universe. Review 15-minute-bar data with RSI, MACD, EMA crossover and VWAP, including the observations shown for each stock.',
+                    'points': ['Tiers: 25 / 50 / 100 / 112 stocks', 'RSI · MACD · EMA crossover · VWAP', 'Per-stock technical observations and scan history'],
                     'availability': 'Included on every plan'
                 },
                 {
                     'title': 'Volume Shockers', 'icon': 'bar-chart',
-                    'summary': 'Find the symbols trading far above their normal volume.',
-                    'detail': 'Compares each symbol\'s cumulative volume today with its 10-day average and sorts by the volume multiple, so 3× or more stands out as genuine participation. Signals combine the multiple with price change, and the scan refreshes every 15 seconds while the market is open.',
-                    'points': ['Volume multiple vs the 10-day average', 'Signals weighted by price change', 'Live refresh every 15 seconds'],
+                    'summary': 'Review symbols with volume above their historical averages.',
+                    'detail': 'Compares each symbol\'s cumulative volume today with its 10-day average and displays the volume multiple alongside price-change data. The scan refreshes every 15 seconds while the market is open.',
+                    'points': ['Volume multiple vs the 10-day average', 'Volume and price-change observations', 'Refreshes every 15 seconds during market hours'],
                     'availability': 'Elite plan'
                 },
                 {
                     'title': 'AI Assistant', 'icon': 'robot',
-                    'summary': 'Ask about a stock, a scan result or your whole portfolio.',
-                    'detail': 'Replies stream in with the analysis context attached, so you can follow up on a single stock or run one pass over every holding. Quotas grow with the plan: 3 stock analyses and 5 chats a day on Free, 100 analyses and 100,000 tokens on Pro, 500 analyses with unlimited tokens on Elite.',
-                    'points': ['Single-stock and bulk portfolio analyses', 'Streaming answers with context attached', 'Monthly token quotas, reset on the 1st'],
+                    'summary': 'Explore portfolio data, market information and technical indicators.',
+                    'detail': 'Ask for explanations of holdings and allocation, historical performance, sector exposure, concentration and risk metrics, or summaries of available market data and technical indicators. Responses are informational and do not provide buy, sell or hold recommendations.',
+                    'points': ['Portfolio holdings and allocation explanations', 'Historical performance, exposure and risk summaries', 'Informational explanations of available data'],
                     'availability': 'Every plan — quotas grow with Pro and Elite'
                 },
                 {
                     'title': 'Stock Screener', 'icon': 'sliders',
-                    'summary': 'Filter the universe on fundamentals and price action together.',
+                    'summary': 'Screen the stock universe by fundamentals and market data.',
                     'detail': 'Narrow NSE stocks on P/E, ROE, debt/equity, revenue growth, market cap, volume multiple and 1M / 3M / 52-week returns, then filter by sector and choose which columns to show. The screening universe is built once and cached, so filters run in the browser without a round-trip.',
                     'points': ['P/E · ROE · D/E · revenue growth · market cap', 'Volume multiple plus 1M / 3M / 52W returns', 'Sector filters, search and column picker'],
                     'availability': 'Included on every plan'
                 },
                 {
                     'title': 'Options Analytics', 'icon': 'line-chart',
-                    'summary': 'Read the NIFTY option chain and open-interest positioning.',
-                    'detail': 'The NIFTY 50 option chain gives you the open-interest ladder, PCR and max-pain, with support and resistance read off the highest put and call OI. The pre-open bias is saved and graded against the actual open, so you can see how the read has performed.',
-                    'points': ['OI ladder, PCR and max pain', 'Support and resistance from peak OI', 'Pre-open bias graded on the real open'],
+                    'summary': 'Explore NIFTY option-chain data and options metrics.',
+                    'detail': 'Review the NIFTY 50 open-interest ladder, PCR, Max Pain, options Greeks, and related market data. Pre-open analysis provides historical and statistical observations; outputs are estimates, not guaranteed predictions or trading signals.',
+                    'points': ['Open Interest (OI), PCR and Max Pain', 'Options Greeks and option-chain data', 'Historical pre-open market data analysis'],
                     'availability': 'Elite plan'
                 },
                 {
                     'title': 'Advanced Metrics', 'icon': 'briefcase',
-                    'summary': 'Measure portfolio risk and return, not just profit and loss.',
-                    'detail': 'Portfolio-level analytics cover Sharpe, Sortino, Treynor and Calmar ratios, beta and cumulative return against NIFTY 50, VaR / CVaR, drawdown, monthly returns, HHI concentration, sector allocation and stress scenarios.',
+                    'summary': 'Review portfolio performance, allocation and risk metrics.',
+                    'detail': 'Portfolio analytics display historical performance, Sharpe, Sortino, Treynor and Calmar ratios, beta and cumulative return against NIFTY 50, VaR / CVaR, drawdown, monthly returns, concentration, sector allocation and stress scenarios. These are descriptive metrics, not investment recommendations.',
                     'points': ['Sharpe · Sortino · Treynor · Calmar', 'Beta and performance vs NIFTY 50', 'VaR / CVaR, drawdown and stress tests'],
                     'availability': 'Elite plan'
                 }
@@ -407,7 +408,7 @@
                 ('Which exchanges are covered?', 'Indian data covers NSE cash equities and the NSE F&O segment, with BSE quote lookups where the data provider supports them. The liquidity-checked scan universe starts at 112 curated NSE names and extends to 504 symbols (the NIFTY 500 list plus mid-caps) for deeper swing scans. Options analytics cover the NIFTY 50 chain, and the Global Markets page tracks major US, European and Asian indices.'),
                 ('How frequently is data updated?', 'Quotes are polled every 15 seconds during market hours (09:15–15:30 IST) and cached in between, so every page in the workspace sees the same price. Scans and screeners are recomputed from intraday and daily bars (intraday scan results stay cached for five minutes), and option-chain snapshots are captured through the session. No plan uses exchange tick-by-tick data, and data may be delayed.'),
                 ('Is financeCandle a broker?', 'No. financeCandle provides analytics and portfolio tools; it is not a brokerage platform and never places orders. You connect a broker only to import your holdings.'),
-                ('Do you give investment advice?', 'No. financeCandle is an analytics and education platform, not a SEBI-registered investment adviser or research analyst. Scores, scans, signals and AI commentary are informational only, not recommendations to buy or sell.'),
+                ('Do you give investment advice?', 'No. financeCandle is a market analytics and education platform, not a SEBI-registered investment adviser or research analyst. Analytics, indicators and AI-generated outputs are informational only and are not personalised investment advice or recommendations to buy, sell or hold. They do not guarantee returns.'),
                 ('Is there a free trial?', 'Yes. Every new account starts on a 7-day Elite trial with no card required, so you can use the options, volume and advanced-metrics tools before choosing a plan. When the trial ends the account moves to Free unless you subscribe.'),
                 ('How do I cancel?', 'Cancel any time from the billing page. The plan drops to Free immediately, nothing is charged for partial months, and your holdings, AI history and broker connections stay intact. Free keeps a 15-holding cap, so holdings beyond 15 stay visible but read-only until you upgrade or remove some.'),
                 ('How is my data stored?', 'Account, portfolio and event data live in Azure Table Storage. Passwords are stored as salted Werkzeug hashes rather than plain text, and broker access tokens are held in memory only — they are never written to storage. Usage counters and option-chain snapshots are kept as files on the application host.')
@@ -426,7 +427,7 @@
 {% macro CtaBand(signup_url, login_url) -%}
 <section class="cta-band section-pad" id="contact" aria-labelledby="cta-title">
     <div class="container-x cta-content">
-        <div><h2 id="cta-title">Start analysing the market</h2><p>Explore scanners, market views and portfolio analytics in one workspace.</p></div>
+        <div><h2 id="cta-title">Explore market analytics</h2><p>Review market data, technical screening and portfolio analytics in one workspace.</p><p class="cta-contact">Questions? <a href="mailto:financecandleservice@gmail.com">Contact Finance Candle</a>.</p></div>
         <div class="cta-actions">
             <a class="ds-button ds-button-primary ds-button-large" href="{{ signup_url }}">Get started free</a>
             <a class="ds-button ds-button-secondary ds-button-large" href="{{ login_url }}">Log in</a>
@@ -437,8 +438,8 @@
 
 {% macro RiskDisclosure() -%}
 <aside class="risk-disclosure" id="risk-disclosure" aria-label="Risk disclosure">
-    <p>financeCandle provides market data and analytical tools for informational and educational purposes only. It does not provide investment advice, and nothing on this site is a recommendation to buy or sell any security. Investments in securities markets are subject to market risks. Data may be delayed or inaccurate. Past performance is not indicative of future results.</p>
-    <p>financeCandle is not a SEBI-registered investment adviser or research analyst, and does not provide personalised advice.</p>
+    <p>Finance Candle is a market analytics and educational platform. It does not provide personalised investment advice, investment recommendations or guaranteed returns. All analytics, indicators and AI-generated outputs are for informational and educational purposes only. Investments in securities markets are subject to market risks. Users should make independent and informed decisions.</p>
+    <p>Finance Candle is not a SEBI-registered Investment Adviser or Research Analyst. Data may be delayed or inaccurate. Past performance is not indicative of future results.</p>
 </aside>
 {%- endmacro %}
 
@@ -453,10 +454,10 @@
             </div>
             <div class="footer-column"><h2>Product</h2><a href="#features">Features</a><a href="#markets">Markets</a><a href="#pricing">Pricing</a><a href="#learn">How it works</a></div>
             <div class="footer-column"><h2>Resources</h2><a href="#learn">Learn</a><a href="#faq">FAQs</a><a href="#markets">Market snapshot</a></div>
-            <div class="footer-column"><h2>Company</h2><a href="#contact">Contact</a><a href="#top">About financeCandle</a></div>
-            <div class="footer-column"><h2>Legal</h2><a href="{{ terms_url }}">Terms</a><a href="{{ terms_url }}">Privacy</a><a href="{{ terms_url }}">Refund policy</a><a href="#risk-disclosure">Disclaimer</a></div>
+            <div class="footer-column"><h2>Company</h2><a href="mailto:financecandleservice@gmail.com">Contact support</a><a href="#top">About financeCandle</a></div>
+            <div class="footer-column"><h2>Legal</h2><a href="{{ terms_url }}">Terms of Use</a><a href="#risk-disclosure">Disclaimer</a><span class="footer-policy-status">Privacy Policy — content pending</span><span class="footer-policy-status">Refund Policy — content pending</span></div>
         </div>
-        <div class="footer-bottom" id="legal-links"><span>© 2026 financeCandle. All rights reserved.</span><span><a href="{{ terms_url }}">Terms</a><a href="{{ terms_url }}">Privacy</a><a href="{{ terms_url }}">Refund policy</a><a href="#risk-disclosure">Disclaimer</a></span></div>
+        <div class="footer-bottom" id="legal-links"><span>© 2026 financeCandle. All rights reserved.</span><span><a href="{{ terms_url }}">Terms of Use</a><a href="#risk-disclosure">Disclaimer</a></span></div>
     </div>
 </footer>
 {%- endmacro %}

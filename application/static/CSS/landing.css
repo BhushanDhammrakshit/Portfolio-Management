@@ -75,6 +75,7 @@
 .hero-subtitle { max-width: 560px; margin-bottom: 26px; color: var(--text-secondary); font-size: 18px; line-height: 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-actions form { margin: 0; }
+.hero-disclaimer { max-width: 560px; margin: 16px 0 0; color: var(--text-muted); font-size: 12px; line-height: 18px; }
 .product-frame { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-surface); box-shadow: 0 1px 2px rgba(16, 24, 40, .06); }
 .browser-bar { display: flex; height: 32px; align-items: center; gap: 6px; padding-inline: 12px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); }
 .browser-bar span { width: 7px; height: 7px; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--bg-surface); }
@@ -201,6 +202,9 @@
 .cta-content { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .cta-content h2 { margin: 0 0 8px; font-size: 28px; font-weight: var(--fw-semibold); line-height: 36px; }
 .cta-content p { margin: 0; color: var(--text-secondary); font-size: 16px; }
+.cta-content .cta-contact { margin-top: 8px; font-size: 14px; }
+.cta-contact a { color: var(--brand); text-decoration: none; }
+.cta-contact a:hover { text-decoration: underline; }
 .cta-actions { display: flex; flex: 0 0 auto; gap: 10px; }
 .site-footer { padding-block: 40px 24px; background: var(--bg-surface); }
 .risk-disclosure { margin-bottom: 32px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-subtle); color: var(--text-muted); font-size: 12px; line-height: 18px; }
@@ -212,6 +216,7 @@
 .footer-column h2 { margin: 0 0 3px; color: var(--text-primary); font-size: 14px; font-weight: var(--fw-semibold); }
 .footer-column a,
 .footer-bottom a { color: var(--text-secondary); font-size: 13px; text-decoration: none; }
+.footer-policy-status { color: var(--text-muted); font-size: 13px; }
 .footer-column a:hover,
 .footer-bottom a:hover { color: var(--brand); }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }

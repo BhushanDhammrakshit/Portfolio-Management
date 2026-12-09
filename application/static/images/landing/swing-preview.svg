@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
   <title id="title">Illustrative swing scanner</title>
-  <desc id="desc">Fictional breakout candidates, Bollinger squeeze values, setup labels and scores.</desc>
+  <desc id="desc">Fictional sample data showing technical observations, Bollinger squeeze values and chart-pattern labels.</desc>
   <rect width="1200" height="660" fill="#f4f7fb"/><rect width="1200" height="58" fill="#fff"/><path d="M0 57.5h1200" stroke="#e3e8ef"/>
   <text x="24" y="36" fill="#172b4d" font-family="Arial,sans-serif" font-size="21" font-weight="700">finance<tspan fill="#1683d8">Candle</tspan></text><rect x="376" y="14" width="365" height="30" rx="7" fill="#f7f9fc" stroke="#e3e8ef"/><text x="397" y="33" fill="#8794a8" font-family="Arial,sans-serif" font-size="11">Search stocks, indices, scans</text><text x="933" y="33" fill="#65748b" font-family="Arial,sans-serif" font-size="11">NSE cash market</text>
   <rect y="58" width="176" height="602" fill="#fff"/><path d="M176 58v602" stroke="#e3e8ef"/><text x="22" y="91" fill="#9aa6b7" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">ANALYSIS</text>
@@ -14,7 +14,7 @@
     <rect x="680" y="197" width="226" height="70" rx="8" fill="#fff" stroke="#e2e8f0"/><text x="696" y="220" fill="#7c899b" font-size="9">TOTAL SETUPS</text><text x="696" y="250" fill="#18263d" font-size="22" font-weight="700">14</text><text x="734" y="249" fill="#7c899b" font-size="10">fictional results</text>
     <rect x="918" y="197" width="247" height="70" rx="8" fill="#fff" stroke="#e2e8f0"/><text x="934" y="220" fill="#7c899b" font-size="9">UNIVERSE</text><text x="934" y="250" fill="#18263d" font-size="18" font-weight="700">NSE equities</text><text x="1065" y="249" fill="#7c899b" font-size="10">Sample</text>
   </g>
-  <rect x="204" y="282" width="961" height="348" rx="9" fill="#fff" stroke="#e2e8f0"/><text x="224" y="310" fill="#27364b" font-family="Arial,sans-serif" font-size="13" font-weight="700">Potential swing setups</text><text x="224" y="329" fill="#8794a8" font-family="Arial,sans-serif" font-size="10">Example values for preview only</text>
+  <rect x="204" y="282" width="961" height="348" rx="9" fill="#fff" stroke="#e2e8f0"/><text x="224" y="310" fill="#27364b" font-family="Arial,sans-serif" font-size="13" font-weight="700">Technical observations</text><text x="224" y="329" fill="#8794a8" font-family="Arial,sans-serif" font-size="10">Illustrative example values · not investment recommendations</text>
   <rect x="220" y="345" width="929" height="32" rx="4" fill="#f4f7fb"/>
   <g fill="#78869a" font-family="Arial,sans-serif" font-size="9" font-weight="700"><text x="236" y="366">STOCK</text><text x="402" y="366">PRICE</text><text x="517" y="366">20D RANGE</text><text x="651" y="366">BB WIDTH</text><text x="773" y="366">VOLUME</text><text x="877" y="366">SETUP</text><text x="1061" y="366">SCORE</text></g>
   <g font-family="Arial,sans-serif" font-size="11">

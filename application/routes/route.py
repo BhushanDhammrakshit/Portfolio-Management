@@ -13,6 +13,7 @@ from azure.core.exceptions import ResourceNotFoundError
 from azure.data.tables import UpdateMode
 
 from application import app
+from application.config import PUBLIC_SITE_URL
 from application.services.azure_table import (user_table_client,
                                               stocks_table_client)
 from application.services import verification
@@ -189,7 +190,11 @@ def index():
     if "email" in session:
         return redirect(url_for("home"))
     from application.services import plans as subscription_plans
-    return render_template("landing.html", plans=subscription_plans.PLANS)
+    return render_template(
+        "landing.html",
+        plans=subscription_plans.PLANS,
+        canonical_url=PUBLIC_SITE_URL,
+    )
 
 
 @app.route("/favicon.ico")
@@ -225,7 +230,7 @@ def robots_txt():
 @app.route("/sitemap.xml")
 def sitemap_xml():
     # Only public, crawlable pages belong here.
-    base = request.url_root.rstrip("/")
+    base = PUBLIC_SITE_URL
     today = datetime.utcnow().strftime("%Y-%m-%d")
     pages = [
         ("/", "1.0", "daily"),
@@ -724,15 +729,17 @@ def set_persona():
 
 
 @app.route("/terms")
-@login_required
 def accept_terms():
-    """Terms & Disclaimer acceptance page for users who haven't accepted yet."""
-    if session.get("terms_accepted"):
+    """Public Terms & Disclaimer page and logged-in acceptance screen."""
+    is_authenticated = bool(session.get("email") and session.get("user_id"))
+    if is_authenticated and session.get("terms_accepted"):
         return redirect(url_for("home"))
     return render_template(
         "acceptTerms.html",
         name=session.get("name"), email=session.get("email"),
-        title="Terms & Disclaimer")
+        title="Terms & Disclaimer",
+        is_authenticated=is_authenticated,
+    )
 
 
 @app.route("/terms/accept", methods=["POST"])

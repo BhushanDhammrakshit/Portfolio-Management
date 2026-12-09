@@ -1,6 +1,7 @@
 import os
 from flask import Flask, render_template, session
 from werkzeug.middleware.proxy_fix import ProxyFix
+from application.config import PUBLIC_SITE_URL
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32).hex()
@@ -205,6 +206,7 @@ def _inject_globals():
         "on_trial": _on_trial,
         "trial_days_remaining": _trial_days,
         "meta_pixel_event": meta_pixel_event,
+        "public_site_url": PUBLIC_SITE_URL,
         "user_persona": get_persona(_persona_id),
         "persona_groups": persona_groups(_persona_id),
         "all_personas": PERSONAS,

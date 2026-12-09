@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B1024" />
-    <title>Terms &amp; Disclaimer · financeCandle</title>
+    <title>Terms of Use &amp; Disclaimer | Finance Candle</title>
+    <meta name="description" content="Read Finance Candle's Terms of Use and market-risk disclaimer." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{{ public_site_url }}/terms" />
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico', v=4) }}" sizes="16x16 32x32 48x48 64x64" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32.png', v=4) }}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon-64.png', v=4) }}" />
@@ -196,17 +199,21 @@
 <body>
     {% include "_meta_pixel_noscript.html" %}
     <div class="op-topbar">
-        <a class="op-brand" href="#">
+        <a class="op-brand" href="{{ url_for('index') }}">
             <span class="mark"><img src="{{ url_for('static', filename='logo.png', v=2) }}" alt="" /></span>
             finance<span class="accent">Candle</span>
         </a>
+        {% if is_authenticated %}
         <a class="op-logout" href="{{ url_for('logout') }}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
+        {% else %}
+        <a class="op-logout" href="{{ url_for('index') }}">Back to home</a>
+        {% endif %}
     </div>
 
     <div class="op-shell">
-        <span class="op-eyebrow"><i class="fa-solid fa-shield-halved"></i> One-time acknowledgement</span>
+        <span class="op-eyebrow"><i class="fa-solid fa-shield-halved"></i>{% if is_authenticated %}One-time acknowledgement{% else %}Legal information{% endif %}</span>
         <h1 class="op-title">Terms of Use &amp; Disclaimer</h1>
-        <p class="op-sub">Review and accept the terms to continue using Finance Candle.</p>
+        <p class="op-sub">{% if is_authenticated %}Review and accept the terms to continue using Finance Candle.{% else %}Read the terms and risk disclosures that apply to Finance Candle.{% endif %}</p>
 
         {% with msgs = get_flashed_messages(with_categories=true) %}
           {% if msgs %}
@@ -254,6 +261,7 @@
                 buy/sell calls or guaranteed outcomes.</p>
             </div>
 
+            {% if is_authenticated %}
             <form method="POST" action="{{ url_for('submit_terms') }}">
                 <div class="terms-check">
                     <input type="checkbox" id="agree_terms" name="agree_terms" value="yes" />
@@ -271,6 +279,9 @@
                     <a class="op-logout" href="{{ url_for('logout') }}">Not now — log out</a>
                 </div>
             </form>
+            {% else %}
+            <p class="op-sub">Questions? <a href="mailto:financecandleservice@gmail.com">Contact Finance Candle</a>. <a href="{{ url_for('signup') }}">Create an account</a>.</p>
+            {% endif %}
         </div>
     </div>
 
