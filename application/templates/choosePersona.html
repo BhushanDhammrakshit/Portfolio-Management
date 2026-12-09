@@ -267,35 +267,5 @@
         <p class="op-foot"><i class="fa-solid fa-shield-halved"></i> Your choice only changes what you see — every tool stays available whenever you switch.</p>
     </main>
 
-    <div class="op-modal-overlay" id="opComingSoonModal">
-        <div class="op-modal-card">
-            <div class="op-modal-ico"><i class="fa-solid fa-clock"></i></div>
-            <h5 class="op-modal-title" id="opComingSoonTitle">Coming soon</h5>
-            <p class="op-modal-msg">
-                We're still building out fundamentals, mutual funds and portfolio
-                tools for this profile. Pick Day Trader or Swing Trader for now —
-                you can switch the moment it's ready.
-            </p>
-            <button type="button" class="op-modal-ok" id="opComingSoonOk">Got it</button>
-        </div>
-    </div>
-
-    <script>
-    (function(){
-        const overlay = document.getElementById('opComingSoonModal');
-        const titleEl = document.getElementById('opComingSoonTitle');
-        function open(label){
-            titleEl.textContent = (label || 'This profile') + ' is coming soon';
-            overlay.classList.add('show');
-        }
-        function close(){ overlay.classList.remove('show'); }
-        document.querySelectorAll('[data-coming-soon-persona]').forEach(btn => {
-            btn.addEventListener('click', (e) => { e.preventDefault(); open(btn.dataset.comingSoonPersona); });
-        });
-        document.getElementById('opComingSoonOk').addEventListener('click', close);
-        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    })();
-    </script>
 </body>
 </html>

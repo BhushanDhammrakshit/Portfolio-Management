@@ -192,12 +192,13 @@
 <header class="page-header d-flex justify-content-between align-items-end flex-wrap gap-2">
     <div>
         <h1>Portfolio Analysis</h1>
-        <p>AI-powered Buy / Hold / Sell signals for every stock you own.</p>
+        <p>{% if user_persona and user_persona.id == 'investor' %}AI-powered stock analysis and portfolio research for long-term investors.{% else %}Portfolio holdings, allocation and performance analytics.{% endif %}</p>
     </div>
     {% if stocks %}<span class="badge-soft badge-soft-info">{{ stocks|length }} holdings</span>{% endif %}
 </header>
 
 <!-- Search & analyze any stock, even ones outside your portfolio -->
+{% if user_persona and user_persona.id == 'investor' %}
 <div class="surface-card pa-external-card">
     <h6 class="pa-external-title"><i class="fa-solid fa-magnifying-glass-chart"></i>Analyze any stock</h6>
     <p class="pa-external-hint">Get an AI Buy / Hold / Sell signal for any listed stock — even ones you don't own yet.</p>
@@ -207,6 +208,7 @@
             <input type="text" id="paExternalSearch" data-stock-suggest data-stock-suggest-on-pick="paExternalPick"
                    placeholder="Search any stock (e.g. Reliance, TCS, INFY)…" autocomplete="off">
         </div>
+        {% endif %}
     </div>
     <div id="paExternalResult"></div>
 </div>
@@ -439,11 +441,13 @@ async function paExternalPick(item) {
     <button type="button" class="btn btn-outline-secondary btn-sm" id="paSelectAllBtn">
         <i class="fa-regular fa-square-check me-1"></i><span id="paSelectAllText">Select all</span>
     </button>
+    {% if user_persona and user_persona.id == 'investor' %}
     <button type="button" class="btn btn-primary{% if current_plan and current_plan.id == 'free' %} feature-locked{% endif %}" id="paAnalyzeBtn"
             {% if current_plan and current_plan.id == 'free' %}data-locked="pro" title="Bulk analysis is a Pro feature"{% endif %}>
         <i class="fa-solid fa-wand-magic-sparkles me-1"></i><span id="paAnalyzeBtnText">Analyze all stocks</span>
         {% if current_plan and current_plan.id == 'free' %}<span class="lock-badge"><i class="fa-solid fa-crown"></i>PRO</span>{% endif %}
     </button>
+    {% endif %}
 </div>
 
 <!-- Bulk progress -->
@@ -523,16 +527,18 @@ function renderCardBody(stock, data) {
                 <span><strong>Value:</strong> ${fmt(current)}</span>
                 <span><strong>Sector:</strong> ${escapeHtml(stock.Sector || 'N/A')}</span>
             </div>
+            {% if user_persona and user_persona.id == 'investor' %}
             <div class="text-center py-3">
                 <button type="button" class="btn btn-primary btn-sm pa-single-analyze" data-stock="${escapeHtml(stock.StockName)}">
                     <i class="fa-solid fa-sparkles me-1"></i>Generate AI signal for this stock
                 </button>
             </div>
+            {% endif %}
         `;
     }
 
     // Re-analyze button for stocks that already have results
-    const reAnalyzeBtn = `<div class="text-end mt-2"><button type="button" class="btn btn-outline-primary btn-sm pa-single-analyze" data-stock="${escapeHtml(stock.StockName)}"><i class="fa-solid fa-arrows-rotate me-1"></i>Re-analyze</button></div>`;
+    const reAnalyzeBtn = `{% if user_persona and user_persona.id == 'investor' %}<div class="text-end mt-2"><button type="button" class="btn btn-outline-primary btn-sm pa-single-analyze" data-stock="${escapeHtml(stock.StockName)}"><i class="fa-solid fa-arrows-rotate me-1"></i>Re-analyze</button></div>{% else %}{% endif %}`;
 
     const upsideCls = (data.upside_pct || 0) >= 0 ? 'gain-positive' : 'gain-negative';
     const upsideSign = (data.upside_pct || 0) >= 0 ? '+' : '';
@@ -762,7 +768,8 @@ document.getElementById('paFilters').addEventListener('click', (e) => {
     renderCards();
 });
 
-document.getElementById('paAnalyzeBtn').addEventListener('click', async () => {
+const paAnalyzeBtn = document.getElementById('paAnalyzeBtn');
+if (paAnalyzeBtn) paAnalyzeBtn.addEventListener('click', async () => {
     const btn = document.getElementById('paAnalyzeBtn');
     // Hard-lock for Free plan: do not even hit the API
     if (btn.dataset.locked === 'pro' || !window.planAllows('pro')) {

@@ -53,9 +53,9 @@ def _expired_html(name: str, plan_name: str, expires_on: str) -> str:
       <div style="padding:28px 28px 8px">
         <p style="font-size:15px;margin:0 0 16px">Hi <strong>{safe_name}</strong>,</p>
         <p style="font-size:14px;line-height:1.65;color:#374151;margin:0 0 16px">
-          Over the last 7 days, your <strong>{plan_name}</strong> trial gave you an edge most
-          retail investors never get &mdash; AI-powered analysis, real-time F&amp;O gap
-          forecasts, and multi-broker sync all working together.
+          Over the last 7 days, your <strong>{plan_name}</strong> trial gave you access to
+          AI-powered research tools, real-time market data, F&amp;O historical insights,
+          and multi-broker sync.
         </p>
         <div style="background:#fef2f2;border-left:4px solid #dc2626;border-radius:8px;padding:14px 18px;margin:0 0 22px">
           <div style="font-size:14px;font-weight:700;color:#991b1b;margin:0 0 2px">&#9888; Your {plan_name} access ended on {expires_on}</div>
@@ -124,7 +124,7 @@ def _expired_html(name: str, plan_name: str, expires_on: str) -> str:
         <p style="margin:0 0 6px;font-size:12px;color:#9ca3af;line-height:1.5">
           <strong>P.S.</strong> &mdash; {plan_name} includes <em>everything</em> you used during your
           trial: unlimited AI analysis, all broker integrations, swing tools,
-          F&amp;O forecasts, and sector rotation maps. No feature gates. No upsells.
+          F&amp;O market insights, and sector rotation maps. No feature gates. No upsells.
         </p>
         <p style="margin:0;font-size:11px;color:#d1d5db;line-height:1.5">
           &copy; {APP_NAME} &middot; You received this because your free trial ended &middot;

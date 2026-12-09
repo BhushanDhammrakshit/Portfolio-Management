@@ -236,6 +236,8 @@ def _narrative_from_dict(d: dict) -> str:
 def stock_analysis():
     if "email" not in session:
         return jsonify({"error": "Not authenticated"}), 401
+    if session.get("persona") != "investor":
+        return jsonify({"error": "Investing persona required"}), 403
 
     # Plan / quota gate
     from application.services import plans
@@ -319,6 +321,8 @@ def stock_analysis_bulk():
     """Analyze multiple stocks sequentially and return a list of results."""
     if "email" not in session:
         return jsonify({"error": "Not authenticated"}), 401
+    if session.get("persona") != "investor":
+        return jsonify({"error": "Investing persona required"}), 403
 
     # Plan / quota gate — bulk requires Pro+ and consumes 1 ai_bulk run
     from application.services import plans

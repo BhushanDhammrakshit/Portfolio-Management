@@ -59,7 +59,7 @@
 {% if title == 'Investing Tools' %}{% set nav_section = 'investing' %}
 {% elif title in ['Portfolio Analysis', 'Advanced Metrics', 'Intraday Scanner', 'Swing Tools', 'RRG Rotation', 'Market Radar'] or (title == 'Intraday Tools' and not request.args.get('tool')) %}{% set nav_section = 'analysis' %}
 {% elif title in ['Fundamentals', 'Stock Screener', 'Volume Alerts', 'Market Pulse'] or (title == 'Intraday Tools' and request.args.get('tool')) %}{% set nav_section = 'scans' %}
-{% elif title in ['Options Analytics', 'F&O Gap Forecast', 'F&O Forecast Summary'] %}{% set nav_section = 'options' %}
+{% elif title in ['Options Analytics', 'F&O Market Insights'] %}{% set nav_section = 'options' %}
 {% elif title in ['Portfolio', 'Watchlist', 'AI & Tools', 'AI Assistant', 'Add Stock', 'My Account', 'Plans & Billing', 'Settings', 'Admin Portal', 'Mutual Funds'] %}{% set nav_section = 'my-space' %}{% endif %}
 <aside class="app-sidebar" id="appSidebar">
     <nav class="app-sidebar-nav" aria-label="Legacy navigation">
@@ -113,8 +113,8 @@
         <a href="{{ url_for('option_chain_api.option_chain_page') }}" class="nav-item {% if title == 'Options Analytics' %}active{% endif %}">
             {{ icon('link') }}<span>Options Analytics</span>
         </a>
-        <a href="{{ url_for('fno_gap_api.fno_gap_page') }}" class="nav-item {% if title == 'F&O Gap Forecast' %}active{% endif %}">
-            {{ icon('arrow-up-down') }}<span>F&amp;O Gap Forecast</span>
+        <a href="{{ url_for('fno_gap_api.fno_market_insights_page') }}" class="nav-item {% if title == 'F&O Market Insights' %}active{% endif %}">
+            {{ icon('arrow-up-down') }}<span>F&amp;O Market Insights</span>
         </a>
         {% endif %}
         {% if 'swing' in persona_groups %}
@@ -244,8 +244,7 @@
         <div class="nav-panel-heading" data-panel-heading="options" hidden>Options</div>
         <div class="nav-panel-pages" data-panel-section="options" {% if nav_section != 'options' %}hidden{% endif %}>
             {{ analytics.NavRow(url_for('option_chain_api.option_chain_page'), 'link', 'Options Analytics', title == 'Options Analytics') }}
-            {{ analytics.NavRow(url_for('fno_gap_api.fno_gap_page'), 'arrow-up-down', 'F&O Gap Forecast', title == 'F&O Gap Forecast') }}
-            {{ analytics.NavRow(url_for('fno_gap_api.fno_gap_summary_page'), 'list', 'F&O Forecast Summary', title == 'F&O Forecast Summary') }}
+            {{ analytics.NavRow(url_for('fno_gap_api.fno_market_insights_page'), 'arrow-up-down', 'F&O Market Insights', title == 'F&O Market Insights') }}
         </div>
         {% if 'investing' in persona_groups %}
         <div class="nav-panel-heading" data-panel-heading="investing" hidden>Investing</div>
@@ -433,19 +432,18 @@ window.FC_SEARCH = {
         { title: 'Volume Shockers', sub: 'Scans', url: {{ url_for('volume_api.volume_page')|tojson }}, icon: 'bar-chart' },
         { title: 'Market Pulse', sub: 'Scans', url: {{ url_for('market_pulse_api.market_pulse_page')|tojson }}, icon: 'radio' },
         { title: 'Options Analytics', sub: 'F&O', url: {{ url_for('option_chain_api.option_chain_page')|tojson }}, icon: 'link' },
-        { title: 'F&O Gap Forecast', sub: 'F&O', url: {{ url_for('fno_gap_api.fno_gap_page')|tojson }}, icon: 'arrow-up-down' },
+        { title: 'F&O Market Insights', sub: 'F&O', url: {{ url_for('fno_gap_api.fno_market_insights_page')|tojson }}, icon: 'arrow-up-down' },
         { title: 'Swing Trading', sub: 'Swing', url: {{ url_for('swing_tools_api.swing_tools_page')|tojson }}, icon: 'trending-up' },
         { title: 'RRG Rotation', sub: 'Swing', url: {{ url_for('swing_tools_api.rrg_page')|tojson }}, icon: 'rotate' },
+        {% if 'investing' in persona_groups %}
         { title: 'Fundamentals', sub: 'Investing', url: {{ url_for('fundamentals_api.fundamentals_page')|tojson }}, icon: 'book-open' },
         { title: 'Mutual Funds', sub: 'Investing', url: {{ url_for('mutual_funds_api.mutual_funds_page')|tojson }}, icon: 'piggy-bank' },
-        {% if 'investing' in persona_groups %}
         { title: 'Investing Tools', sub: 'Investing', url: {{ url_for('investing_tools_api.investing_tools_page')|tojson }}, icon: 'factory' },
         {% endif %}
         { title: 'AI Assistant', sub: 'AI', url: {{ url_for('algoHelper')|tojson }}, icon: 'robot' },
         { title: 'AI & Tools', sub: 'AI', url: {{ url_for('ai_tools_api.ai_tools_page', view='tools')|tojson }}, icon: 'sparkles' },
         { title: 'Portfolio', sub: 'My Space', url: {{ url_for('portfolioMaker')|tojson }}, icon: 'briefcase' },
         { title: 'Mutual Funds', sub: 'My Space', url: {{ url_for('mutual_funds_api.mutual_funds_page')|tojson }}, icon: 'piggy-bank' },
-        { title: 'F&O Forecast Summary', sub: 'Options', url: {{ url_for('fno_gap_api.fno_gap_summary_page')|tojson }}, icon: 'list' },
         { title: 'Stock Chart', sub: 'Analysis', url: {{ url_for('tv_chart', symbol='RELIANCE')|tojson }}, icon: 'line-chart' },
         { title: 'My Account', sub: 'Account', url: {{ url_for('profile_page')|tojson }}, icon: 'user' },
         { title: 'Plans & Billing', sub: 'Account', url: {{ url_for('billing.billing_page')|tojson }}, icon: 'credit-card' },

@@ -173,6 +173,9 @@ def fundamentals_page():
     if "email" not in session:
         from flask import redirect, url_for
         return redirect(url_for("logIn"))
+    if session.get("persona") != "investor":
+        from flask import abort
+        abort(403)
     # Lazy import — route.py owns _fetch_user_stocks but we don't want
     # a circular import.
     from application.routes.route import _fetch_user_stocks
@@ -329,6 +332,8 @@ def fundamentals_screener():
 def fundamentals_ai():
     if "email" not in session:
         return jsonify({"error": "Not authenticated"}), 401
+    if session.get("persona") != "investor":
+        return jsonify({"error": "Investing persona required"}), 403
 
     data = request.get_json(silent=True) or {}
     symbol = data.get("symbol") or ""

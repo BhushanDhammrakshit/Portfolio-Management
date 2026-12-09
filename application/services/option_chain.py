@@ -228,31 +228,6 @@ def get_nifty_option_chain(force_refresh: bool = False) -> Dict[str, Any]:
     )
     # VIX is now an explicit input to the gap model (multi-factor scoring).
     payload["vix"] = _fetch_india_vix()
-    payload["gap_outlook"] = _compute_gap_outlook(
-        payload, prev if isinstance(prev, dict) else None,
-    )
-
-    # Persist today's gap signal + back-fill outcomes for past PENDING
-    # signals. Both calls are best-effort and never raise.
-    try:
-        from application.services import gap_history
-        go = payload["gap_outlook"] or {}
-        gap_history.record(
-            "NIFTY",
-            label=go.get("label") or "",
-            raw_score=float(go.get("raw_score") or 0),
-            gap_score=float(go.get("gap_score") or 0),
-            confidence=float(go.get("confidence") or 0),
-            spot=payload.get("spot"),
-            expected_gap_points=go.get("expected_gap_points"),
-            expected_gap_pct=go.get("expected_gap_pct"),
-            expected_gap_points_low=go.get("expected_gap_points_low"),
-            expected_gap_points_high=go.get("expected_gap_points_high"),
-            summary=go.get("summary") or "",
-        )
-        gap_history.evaluate_pending("NIFTY")
-    except Exception as _gh_err:  # noqa: BLE001
-        log.debug("gap_history hook: %s", _gh_err)
     _annotate_rows_with_buildup(payload.get("rows") or [])
     payload["pcr_prev"] = (prev or {}).get("pcr") if isinstance(prev, dict) else None
 

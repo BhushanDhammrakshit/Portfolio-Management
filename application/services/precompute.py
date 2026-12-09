@@ -256,26 +256,8 @@ def refresh_option_chain() -> None:
 
 
 def refresh_preopen_pulse() -> None:
-    """Rebuild the pre-open market pulse in the background.
-
-    Runs every ``PREOPEN_REFRESH_SECONDS`` but only during the 08:45-09:35
-    IST window, so the auction-window price series and signals keep
-    accumulating (and the verdict gets frozen at 09:08) even when nobody
-    has the Options Analytics page open. Requests then just read the warm
-    cache instead of triggering a live provider fetch themselves.
-    """
-    if not _within_preopen_window():
-        return
-    if not cache.try_become_leader(ttl=max(config.PREOPEN_REFRESH_SECONDS * 3, 60)):
-        return
-    with cache.lock("refresh:preopen_pulse", ttl=15) as got:
-        if not got:
-            return
-        try:
-            from application.services import preopen_pulse
-            preopen_pulse.get_preopen_pulse(force_refresh=True)
-        except Exception as e:  # noqa: BLE001
-            log.warning("precompute.refresh_preopen_pulse failed: %s", e)
+    """Disabled: directional pre-open verdict generation is no longer public."""
+    return
 
 
 def refresh_active_users() -> None:
@@ -548,15 +530,6 @@ def start_scheduler() -> None:
             "interval",
             seconds=config.OPTION_CHAIN_REFRESH_SECONDS,
             id="precompute_option_chain",
-            replace_existing=True,
-            max_instances=1,
-            coalesce=True,
-        )
-        sched.add_job(
-            refresh_preopen_pulse,
-            "interval",
-            seconds=config.PREOPEN_REFRESH_SECONDS,
-            id="precompute_preopen_pulse",
             replace_existing=True,
             max_instances=1,
             coalesce=True,

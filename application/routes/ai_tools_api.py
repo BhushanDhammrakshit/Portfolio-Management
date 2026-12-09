@@ -27,6 +27,8 @@ def ai_tools_page():
     if not _auth_ok():
         return redirect(url_for("logIn"))
     view = request.args.get("view", "watchlist")
+    if view == "idea" and session.get("persona") != "investor":
+        return redirect(url_for("ai_tools_api.ai_tools_page", view="watchlist"))
     active_tool_panel = view if view in {"watchlist", "alerts", "strategy", "idea"} else None
     title = "Watchlist" if view == "watchlist" else "AI & Tools"
     return render_template(
@@ -152,8 +154,10 @@ def api_strategy_run():
 def api_idea():
     if not _auth_ok():
         return jsonify({"error": "auth"}), 401
+    if session.get("persona") != "investor":
+        return jsonify({"error": "Investing persona required"}), 403
     try:
-        style = (request.args.get("style") or "swing").lower()
+        style = "investing"
         force = (request.args.get("refresh") == "1") or \
                 ((request.get_json(silent=True) or {}).get("refresh") is True)
         return jsonify(ai_tools.idea_of_the_day(style=style, force=force))

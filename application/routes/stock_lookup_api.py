@@ -228,14 +228,7 @@ def stock_open_interest():
     bare_symbol = symbol.rsplit(".", 1)[0]
     try:
         from application.services.option_chain import _fetch_stock_chain_dhan
-
         chain = _fetch_stock_chain_dhan(bare_symbol)
-        if not chain:
-            from application.services.fno_gap_forecast import UNIVERSE, _fetch_stock_chain
-
-            metadata = UNIVERSE.get(bare_symbol)
-            if metadata:
-                chain = _fetch_stock_chain(metadata["fyers"])
 
         if not chain:
             return jsonify({

@@ -71,7 +71,7 @@ TEMPLATES: dict[str, dict] = {
         "icon": "fa-bolt",
         "color": "#ea580c",
         "subject": f"This week's intraday edge | {APP_NAME}",
-        "description": "Weekly highlights for intraday traders: ORB picks, RVOL, gap forecasts.",
+        "description": "Weekly highlights for intraday market research: ORB observations, RVOL and F&O market data.",
         "target": "Users with Intraday Trader persona",
     },
     "weekly_investor": {
@@ -265,7 +265,7 @@ def winback_html(name: str, plan_name: str = "Pro") -> str:
         <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6366f1;margin:0 0 12px">What's new since you left</p>
         <ul style="font-size:14px;line-height:1.8;color:#374151;padding-left:20px;margin:0 0 20px">
           <li>Improved AI analysis with deeper fundamentals</li>
-          <li>New F&amp;O gap forecast model with higher accuracy</li>
+          <li>New F&amp;O historical market-insights views</li>
           <li>Options OI buildup visualizations</li>
           <li>Faster multi-broker sync</li>
         </ul>""",
@@ -330,7 +330,7 @@ def renewal_success_html(name: str, plan_name: str = "Pro",
           <li>Swing &amp; intraday tools</li>
           <li>Multi-broker sync (Fyers, Dhan, Upstox)</li>
           <li>Unlimited portfolio holdings</li>
-          <li>F&amp;O gap forecasts &amp; options analytics</li>
+          <li>F&amp;O market insights &amp; options analytics</li>
         </ul>""",
         cta_text="Start Trading Smarter",
         cta_url=f"{APP_BASE_URL}/home",
@@ -391,8 +391,8 @@ def weekly_intraday_html(name: str) -> str:
         body_html=f"""\
         <p style="font-size:15px;margin:0 0 16px">Hi <strong>{safe_name}</strong>,</p>
         <p style="font-size:14px;line-height:1.65;color:#374151;margin:0 0 16px">
-          This week's intraday tools digest — covering ORB scanner picks, unusual volume spikes,
-          and gap forecast performance.
+          This week's intraday market-data digest — covering ORB observations, unusual volume
+          and historical F&amp;O data.
         </p>
         <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#ea580c;margin:0 0 12px">This week's highlights</p>
         <table style="width:100%;border-collapse:collapse;margin:0 0 20px;font-size:13px">
@@ -409,12 +409,12 @@ def weekly_intraday_html(name: str) -> str:
             <td style="padding:10px 14px;border:1px solid #e5e7eb">Stocks with 2x+ relative volume surge</td>
           </tr>
           <tr>
-            <td style="padding:10px 14px;border:1px solid #e5e7eb;font-weight:600;color:#ea580c">Gap Forecast</td>
-            <td style="padding:10px 14px;border:1px solid #e5e7eb">Predicted next-day Nifty gap direction</td>
+            <td style="padding:10px 14px;border:1px solid #e5e7eb;font-weight:600;color:#ea580c">F&amp;O Market Insights</td>
+            <td style="padding:10px 14px;border:1px solid #e5e7eb">Historical gaps, OI, PCR and volatility observations</td>
           </tr>
         </table>
         <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px 18px;margin:0 0 18px;text-align:center">
-          <div style="font-size:14px;color:#9a3412;font-weight:600">&#9889; ORB Scanner runs live at 9:20 AM — don't miss tomorrow's picks</div>
+          <div style="font-size:14px;color:#9a3412;font-weight:600">&#9889; Review live ORB observations and other market data in context</div>
         </div>""",
         cta_text="Open Intraday Tools",
         cta_url=f"{APP_BASE_URL}/home",

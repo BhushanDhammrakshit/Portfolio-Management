@@ -3,7 +3,7 @@
 Why this exists
 ---------------
 Heavy "non-live" analytics tabs (chart patterns, sector rotation, near-52w
-high, breakouts, swing scanner, F&O gap forecast, …) re-fetch a lot of
+high, breakouts, swing scanner, F&O market insights, …) re-fetch a lot of
 upstream data (yfinance / NSE / brokers) every time they are opened. That is
 slow, gets rate-limited on cloud IPs, and burns the Redis command budget.
 

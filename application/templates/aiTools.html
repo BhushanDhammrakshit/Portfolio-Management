@@ -143,11 +143,13 @@
             <span class="tool-directory-description">Create and evaluate rule-based market scans.</span>
             <span class="tool-directory-open">Open</span>
         </button>
+        {% if user_persona and user_persona.id == 'investor' %}
         <button class="tool-directory-card tools-tab{% if active_tool_panel == 'idea' %} active{% endif %}" data-tab="idea" type="button">
             <span class="tool-directory-title">Idea of the Day</span>
-            <span class="tool-directory-description">Review the available daily market idea.</span>
+            <span class="tool-directory-description">Review the available investing-focused daily market idea.</span>
             <span class="tool-directory-open">Open</span>
         </button>
+        {% endif %}
     </div>
 
     <!-- Watchlist -->
@@ -205,18 +207,17 @@
         <div id="stratContent"></div>
     </section>
 
-    <!-- Idea of the Day -->
+    {% if user_persona and user_persona.id == 'investor' %}
+    <!-- Idea of the Day (Investing persona only) -->
     <section class="tool-panel{% if active_tool_panel == 'idea' %} active{% endif %}" id="panel-idea">
         {% if has_pro %}
         <div class="tool-header">
-            <div><h2>AI Idea of the Day</h2><p>Daily curated pick per trading style — backed by live scans + AI commentary.</p></div>
+            <div><h2>AI Idea of the Day</h2><p>Daily investing-focused market idea — backed by live scans + AI commentary.</p></div>
             <div class="tool-controls"><button class="btn btn-primary btn-sm" id="ideaRefresh"><i class="fa-solid fa-arrows-rotate me-1"></i>Refresh</button></div>
         </div>
         <div class="tool-card">
             <div class="d-flex gap-2 flex-wrap">
-                <button class="style-pill-btn active" data-style="intraday"><i class="fa-solid fa-bolt"></i> Intraday</button>
-                <button class="style-pill-btn" data-style="swing"><i class="fa-solid fa-rocket"></i> Swing</button>
-                <button class="style-pill-btn" data-style="investing"><i class="fa-solid fa-seedling"></i> Investing</button>
+                <button class="style-pill-btn active" data-style="investing"><i class="fa-solid fa-seedling"></i> Investing</button>
             </div>
         </div>
         <div id="ideaContent"></div>
@@ -224,6 +225,7 @@
         {{ upgrade_card('pro', title='AI Idea of the Day — Pro feature', message='A curated daily pick per trading style, backed by live scans and AI commentary. Upgrade to Pro to unlock.') }}
         {% endif %}
     </section>
+    {% endif %}
 
 </div>
 
@@ -474,7 +476,7 @@
     });
 
     // ============ IDEA OF THE DAY ============
-    let activeStyle='intraday';
+    let activeStyle='investing';
     document.querySelectorAll('.style-pill-btn').forEach(b=>b.addEventListener('click',()=>{
         document.querySelectorAll('.style-pill-btn').forEach(x=>x.classList.remove('active'));
         b.classList.add('active');activeStyle=b.dataset.style;loadIdea();

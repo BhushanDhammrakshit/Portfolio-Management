@@ -713,13 +713,6 @@ def set_persona():
     if not persona:
         flash("Please choose a valid profile to continue.", "warning")
         return redirect(url_for("choose_persona"))
-    if persona.get("coming_soon"):
-        flash(f"{persona['label']} is still being built — coming soon!", "info")
-        nxt = request.form.get("next") or ""
-        if nxt.startswith("/") and not nxt.startswith("//"):
-            return redirect(nxt)
-        return redirect(url_for("home"))
-
     session["persona"] = persona_id
     _persist_user_persona(session["email"], persona_id)
 

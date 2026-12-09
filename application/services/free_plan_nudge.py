@@ -64,7 +64,7 @@ def _nudge_html(name: str) -> str:
         <ul style="font-size:14px;line-height:1.8;color:#374151;padding-left:20px;margin:0 0 20px">
           <li><strong>Unlimited AI stock analysis</strong> (Free gets 3/month)</li>
           <li><strong>Swing &amp; intraday tools</strong> &mdash; breakouts, ORB scanner, RVOL heatmap</li>
-          <li><strong>F&amp;O gap forecasts</strong> &amp; options analytics</li>
+          <li><strong>F&amp;O market insights</strong> &amp; options analytics</li>
           <li><strong>Multi-broker sync</strong> &mdash; Fyers, Dhan, Upstox all in one view</li>
           <li><strong>Unlimited portfolio holdings</strong> (Free caps at 15)</li>
         </ul>

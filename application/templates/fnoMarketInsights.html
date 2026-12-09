@@ -1,0 +1,200 @@
+{% extends "layout.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<style>
+.fmi-wrap{max-width:var(--content-max);margin:0 auto}
+.fmi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--card-gap)}
+.fmi-card{background:var(--bg-surface);border:var(--border-width) solid var(--border);border-radius:var(--radius);padding:var(--space-4)}
+.fmi-card h2{font-size:var(--fs-card-title);margin:0 0 var(--space-2)}
+.fmi-card p{color:var(--text-secondary)}
+.fmi-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2);margin-bottom:var(--card-gap)}
+.fmi-kpi{background:var(--bg-surface);border:var(--border-width) solid var(--border);border-radius:var(--radius);padding:var(--space-3)}
+.fmi-kpi .lbl{color:var(--text-muted);font-size:var(--fs-kpi-label);text-transform:uppercase}
+.fmi-kpi .val{font-family:var(--font-mono);font-size:var(--fs-kpi-value);font-weight:var(--fw-semibold);margin-top:var(--space-1)}
+.fmi-table{width:100%;border-collapse:collapse;font-size:var(--fs-label)}
+.fmi-table th,.fmi-table td{padding:var(--space-2) var(--space-3);border-bottom:var(--border-width) solid var(--border);text-align:left}
+.fmi-table th{color:var(--text-muted);background:var(--bg-subtle);text-align:left}
+.fmi-table .num{text-align:right;font-family:var(--font-mono)}
+.fmi-empty{padding:var(--space-5);text-align:center;color:var(--text-muted)}
+.fmi-controls{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+.fmi-select{min-width:220px;height:var(--control-height);border:var(--border-width) solid var(--border);border-radius:var(--radius);background:var(--bg-surface);color:var(--text-primary);padding:0 var(--space-2)}
+.fmi-disclaimer{margin-top:var(--space-4);color:var(--text-muted);font-size:var(--fs-caption);line-height:var(--lh-body)}
+@media(max-width:767px){.fmi-grid,.fmi-kpis{grid-template-columns:1fr}.fmi-card{overflow-x:auto}}
+</style>
+
+<div class="fmi-wrap">
+  <header class="page-header d-flex justify-content-between align-items-end flex-wrap gap-2">
+    <div>
+      <h1>F&amp;O Market Insights</h1>
+      <p>Historical opening gaps, open interest, put-call ratio, derivatives volume and volatility observations.</p>
+    </div>
+    <button type="button" class="ds-button ds-button-secondary ds-button-small" id="fmiRefresh">
+      {{ icon('rotate', 14) }} Refresh data
+    </button>
+  </header>
+
+  <div id="fmiLock" hidden></div>
+  <div id="fmiBody">
+    <div class="fmi-kpis">
+      <div class="fmi-kpi"><div class="lbl">Stocks with history</div><div class="val" id="fmiCount">—</div></div>
+      <div class="fmi-kpi"><div class="lbl">As of</div><div class="val" id="fmiAsOf" style="font-size:.78rem">—</div></div>
+      <div class="fmi-kpi"><div class="lbl">OI snapshot rows</div><div class="val" id="fmiOiCount">—</div></div>
+      <div class="fmi-kpi"><div class="lbl">Data basis</div><div class="val" style="font-size:.78rem">Historical</div></div>
+    </div>
+
+    <div class="fmi-grid">
+      <section class="fmi-card">
+        <h2>Historical Opening Gap Statistics</h2>
+        <p>Opening price compared with the previous session's close.</p>
+        <div style="overflow-x:auto">
+          <table class="fmi-table">
+            <thead><tr>
+              <th>Stock</th><th class="num">Avg gap</th><th class="num">Positive frequency</th>
+              <th class="num">Negative frequency</th><th class="num">ATR 14</th>
+            </tr></thead>
+            <tbody id="fmiGapRows"><tr><td colspan="5" class="fmi-empty">Loading historical data…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fmi-card">
+        <h2>Open Interest Analysis</h2>
+        <p>Latest observed OI and price changes, without a directional call.</p>
+        <div style="overflow-x:auto">
+          <table class="fmi-table">
+            <thead><tr><th>Stock</th><th class="num">Price change</th><th class="num">OI change</th><th class="num">OI change %</th></tr></thead>
+            <tbody id="fmiOiRows"><tr><td colspan="4" class="fmi-empty">Loading OI data…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fmi-card">
+        <h2>PCR and Derivatives Volume</h2>
+        <p>Choose a stock to inspect the latest available option-chain totals.</p>
+        <div class="fmi-controls">
+          <select class="fmi-select" id="fmiSymbol" aria-label="Select F&O stock"></select>
+        </div>
+        <div id="fmiChain" class="fmi-empty">Select a stock.</div>
+      </section>
+
+      <section class="fmi-card">
+        <h2>Historical Volatility</h2>
+        <p>Annualized historical daily volatility and 14-session ATR.</p>
+        <div style="overflow-x:auto">
+          <table class="fmi-table">
+            <thead><tr><th>Stock</th><th class="num">Historical volatility</th><th class="num">ATR 14</th><th class="num">Latest close</th></tr></thead>
+            <tbody id="fmiVolRows"><tr><td colspan="4" class="fmi-empty">Loading volatility data…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="fmi-card" style="grid-column:1/-1">
+        <h2>Historical F&amp;O Data Explorer</h2>
+        <p>Opening gap, volatility and volume observations from historical sessions.</p>
+        <div style="overflow-x:auto">
+          <table class="fmi-table">
+            <thead><tr>
+              <th>Stock</th><th class="num">Observed sessions</th><th class="num">Median gap</th>
+              <th class="num">Largest positive</th><th class="num">Largest negative</th>
+              <th class="num">Volume vs 20-day avg</th>
+            </tr></thead>
+            <tbody id="fmiExplorerRows"><tr><td colspan="6" class="fmi-empty">Loading explorer data…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <p class="fmi-disclaimer">
+      This page presents historical and descriptive market data for education and research.
+      It does not provide a next-session forecast, trading signal, investment recommendation,
+      entry, stop-loss or target.
+    </p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num=(n,d=2)=>n==null||!Number.isFinite(Number(n))?'—':Number(n).toFixed(d);
+  let allRows=[];
+
+  function showUpgrade(j){
+    document.getElementById('fmiBody').hidden=true;
+    const lock=document.getElementById('fmiLock');
+    lock.hidden=false;
+    lock.innerHTML=`<div class="upgrade-locked-card"><h3>Elite feature</h3><p>${esc(j.message||'Upgrade to Elite to view F&O Market Insights.')}</p><a class="ds-button ds-button-primary" href="/billing?plan=elite">Upgrade to Elite</a></div>`;
+  }
+
+  async function loadStock(symbol){
+    const box=document.getElementById('fmiChain');
+    box.innerHTML='Loading option-chain data…';
+    const r=await fetch('/api/fno-market-insights/stock?symbol='+encodeURIComponent(symbol));
+    const d=await r.json();
+    if(!r.ok){
+      box.innerHTML=esc(d.detail||d.error||'Data unavailable.');
+      return;
+    }
+    const c=d.option_chain||{};
+    if(c.available===false){
+      box.innerHTML=esc(c.detail||'Option-chain data unavailable.');
+      return;
+    }
+    box.innerHTML=`
+      <table class="fmi-table">
+        <tbody>
+          <tr><th>Expiry</th><td>${esc(c.expiry||'—')}</td></tr>
+          <tr><th>PCR</th><td>${num(c.pcr)}</td></tr>
+          <tr><th>Call OI</th><td>${num(c.call_oi,0)}</td></tr>
+          <tr><th>Put OI</th><td>${num(c.put_oi,0)}</td></tr>
+          <tr><th>Call OI change</th><td>${num(c.call_oi_change,0)}</td></tr>
+          <tr><th>Put OI change</th><td>${num(c.put_oi_change,0)}</td></tr>
+          <tr><th>Maximum Call OI strike</th><td>${num(c.maximum_call_oi_strike,2)}</td></tr>
+          <tr><th>Maximum Put OI strike</th><td>${num(c.maximum_put_oi_strike,2)}</td></tr>
+        </tbody>
+      </table>`;
+  }
+
+  async function load(force){
+    try{
+      const r=await fetch('/api/fno-market-insights'+(force?'?refresh=1':''));
+      if(r.status===402){showUpgrade(await r.json());return;}
+      if(r.status===401){window.location='/login';return;}
+      if(!r.ok) throw new Error('Unable to load insights');
+      const d=await r.json();
+      allRows=d.historical_open_gap||[];
+      document.getElementById('fmiCount').textContent=allRows.length;
+      document.getElementById('fmiAsOf').textContent=d.as_of||'—';
+      document.getElementById('fmiOiCount').textContent=(d.oi_and_volume_snapshot||[]).length;
+
+      document.getElementById('fmiGapRows').innerHTML=allRows.map(x=>`
+        <tr><td>${esc(x.name||x.symbol)}</td><td class="num">${num(x.average_open_gap_pct)}%</td>
+        <td class="num">${num(x.positive_gap_frequency_pct,1)}%</td>
+        <td class="num">${num(x.negative_gap_frequency_pct,1)}%</td>
+        <td class="num">${num(x.atr_14,2)}</td></tr>`).join('')||'<tr><td colspan="5" class="fmi-empty">No historical data available.</td></tr>';
+      document.getElementById('fmiVolRows').innerHTML=allRows.map(x=>`
+        <tr><td>${esc(x.name||x.symbol)}</td><td class="num">${num(x.historical_daily_volatility_pct,2)}%</td>
+        <td class="num">${num(x.atr_14,2)}</td><td class="num">${num(x.latest_close,2)}</td></tr>`).join('')||'<tr><td colspan="4" class="fmi-empty">No volatility data available.</td></tr>';
+      document.getElementById('fmiExplorerRows').innerHTML=allRows.map(x=>`
+        <tr><td>${esc(x.name||x.symbol)}</td><td class="num">${num(x.observed_sessions,0)}</td>
+        <td class="num">${num(x.median_open_gap_pct)}%</td><td class="num">${num(x.largest_positive_gap_pct)}%</td>
+        <td class="num">${num(x.largest_negative_gap_pct)}%</td><td class="num">${num(x.volume_vs_20day_avg_pct,1)}%</td></tr>`).join('')||'<tr><td colspan="6" class="fmi-empty">No explorer data available.</td></tr>';
+
+      const oi=d.oi_and_volume_snapshot||[];
+      document.getElementById('fmiOiRows').innerHTML=oi.map(x=>`
+        <tr><td>${esc(x.symbol)}</td><td class="num">${num(x.price_change_pct)}%</td>
+        <td class="num">${num(x.oi_change,0)}</td><td class="num">${num(x.oi_change_pct)}%</td></tr>`).join('')||'<tr><td colspan="4" class="fmi-empty">No OI snapshot available.</td></tr>';
+
+      const select=document.getElementById('fmiSymbol');
+      select.innerHTML=allRows.map(x=>`<option value="${esc(x.symbol)}">${esc(x.name||x.symbol)}</option>`).join('');
+      if(select.value) await loadStock(select.value);
+    }catch(e){
+      document.querySelectorAll('.fmi-empty').forEach(el=>el.textContent='Could not load market-insights data.');
+    }
+  }
+
+  document.getElementById('fmiSymbol')?.addEventListener('change',e=>loadStock(e.target.value));
+  document.getElementById('fmiRefresh')?.addEventListener('click',()=>load(true));
+  load(false);
+})();
+</script>
+{% endblock %}
