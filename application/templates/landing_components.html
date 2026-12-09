@@ -41,13 +41,14 @@
     <div class="container-x hero-grid">
         <div class="hero-copy">
             <p class="eyebrow">Market analytics and research tools for Indian markets</p>
-            <h1 id="hero-title">Explore Indian market data and portfolio analytics</h1>
-            <p class="hero-subtitle">Screen stocks with technical indicators, review NIFTY options data, and understand portfolio allocation and risk in one workspace.</p>
+            <h1 id="hero-title">Indian Stock Market Analytics in One Platform</h1>
+            <p class="hero-subtitle">Explore stock screeners, technical indicators, market data, options analytics and portfolio tracking tools designed to help you understand Indian financial markets.</p>
+            <p>Access analytical tools for NSE stocks, technical analysis, market trends, options-chain statistics and portfolio monitoring through one unified platform.</p>
             <div class="hero-actions">
-            <form action="{{ signup_url }}" method="get">{{ Button('Get started free', 'primary', 'large', 'submit') }}</form>
-                <a class="ds-button ds-button-secondary ds-button-large" href="#features">See features</a>
+            <form action="#features" method="get">{{ Button('Explore Platform', 'primary', 'large', 'submit') }}</form>
+                <a class="ds-button ds-button-secondary ds-button-large" href="{{ signup_url }}">Create Free Account</a>
             </div>
-            <p class="hero-disclaimer">Analytics and AI-generated outputs are informational and educational—not personalised investment advice or recommendations. Investments in securities markets are subject to market risks.</p>
+            <p class="hero-disclaimer">Finance Candle is a market analytics and educational technology platform. It does not provide personalised investment advice, investment recommendations or guaranteed returns. All analytical outputs, indicators and AI-generated explanations are informational and educational in nature. Users are responsible for their own investment decisions. Investments in securities markets are subject to market risks.</p>
         </div>
         <div class="product-frame">
             <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>Dashboard preview</b></div>
@@ -140,8 +141,8 @@
             <p class="section-subtitle">Explore the screens and analytics available in financeCandle.</p>
         </div>
         {% set tabs = [
-            {'label': 'Day trading', 'href': '#day-trading', 'active': true},
-            {'label': 'Swing trading', 'href': '#swing-trading', 'active': false},
+            {'label': 'Intraday analytics', 'href': '#day-trading', 'active': true},
+            {'label': 'Swing analytics', 'href': '#swing-trading', 'active': false},
             {'label': 'Options', 'href': '#options', 'active': false},
             {'label': 'Portfolio analytics', 'href': '#portfolio-analytics', 'active': false}
         ] %}
@@ -245,6 +246,27 @@
                     'detail': 'Portfolio analytics display historical performance, Sharpe, Sortino, Treynor and Calmar ratios, beta and cumulative return against NIFTY 50, VaR / CVaR, drawdown, monthly returns, concentration, sector allocation and stress scenarios. These are descriptive metrics, not investment recommendations.',
                     'points': ['Sharpe · Sortino · Treynor · Calmar', 'Beta and performance vs NIFTY 50', 'VaR / CVaR, drawdown and stress tests'],
                     'availability': 'Elite plan'
+                },
+                {
+                    'title': 'Technical Analysis', 'icon': 'line-chart',
+                    'summary': 'Explore charts and technical indicators for historical price behaviour.',
+                    'detail': 'Review charts and indicators including RSI, MACD, EMA and VWAP to study historical NSE stock price behaviour.',
+                    'points': ['RSI · MACD · EMA · VWAP', 'Historical chart observations', 'Configurable technical criteria'],
+                    'availability': 'Included on applicable plans'
+                },
+                {
+                    'title': 'Sector Rotation', 'icon': 'bar-chart',
+                    'summary': 'Study relative sector strength and historical sector performance.',
+                    'detail': 'Review relative sector performance and sector rotation across market periods to understand broad market trends.',
+                    'points': ['Relative sector strength', 'Historical sector performance', 'Trend and rotation observations'],
+                    'availability': 'Included on applicable plans'
+                },
+                {
+                    'title': 'Market Research', 'icon': 'scan-search',
+                    'summary': 'Access structured market information and analytical tools.',
+                    'detail': 'Use market snapshots, announcements, index data and analytical screens for independent market research.',
+                    'points': ['Market data and announcements', 'Index and breadth summaries', 'Independent analytical research'],
+                    'availability': 'Included on applicable plans'
                 }
             ] %}
             <article class="feature-cell">
@@ -334,7 +356,7 @@
             ('AI tokens / month', 'ai_tokens_monthly'),
             ('Intraday scanner (25–112 stocks)', 'intraday_scan'),
             ('Advanced intraday tools (ORB, RVOL, OI)', 'intraday_tools'),
-            ('Swing scans (breakout, RS, 52W high)', 'swing_tools'),
+            ('Technical pattern studies (consolidation, RS, 52W high)', 'swing_tools'),
             ('Stock screener', 'screener'),
             ('Fundamentals lookup', 'fundamentals'),
             ('Options analytics', 'options'),
@@ -427,10 +449,10 @@
 {% macro CtaBand(signup_url, login_url) -%}
 <section class="cta-band section-pad" id="contact" aria-labelledby="cta-title">
     <div class="container-x cta-content">
-        <div><h2 id="cta-title">Explore market analytics</h2><p>Review market data, technical screening and portfolio analytics in one workspace.</p><p class="cta-contact">Questions? <a href="mailto:financecandleservice@gmail.com">Contact Finance Candle</a>.</p></div>
+        <div><h2 id="cta-title">Explore market analytics</h2><p>Review market data, technical screening and portfolio analytics in one workspace.</p><p>Finance Candle is a market analytics and educational technology platform. It does not provide personalised investment advice, investment recommendations or guaranteed returns. All analytical outputs, indicators and AI-generated explanations are informational and educational in nature. Users are responsible for their own investment decisions. Investments in securities markets are subject to market risks.</p><p class="cta-contact">Questions? <a href="mailto:financecandleservice@gmail.com">Contact Finance Candle</a>.</p></div>
         <div class="cta-actions">
-            <a class="ds-button ds-button-primary ds-button-large" href="{{ signup_url }}">Get started free</a>
-            <a class="ds-button ds-button-secondary ds-button-large" href="{{ login_url }}">Log in</a>
+            <a class="ds-button ds-button-primary ds-button-large" href="#features">Explore Platform</a>
+            <a class="ds-button ds-button-secondary ds-button-large" href="{{ signup_url }}">Create Free Account</a>
         </div>
     </div>
 </section>
@@ -450,11 +472,11 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a class="brand-wordmark" href="#top" aria-label="financeCandle home"><img src="{{ url_for('static', filename='brand-wordmark.png') }}" alt="" width="192" height="40" /></a>
-                <p>Market analytics and portfolio tools for Indian traders.</p>
+                <p>Market analytics and portfolio tools for Indian market research.</p>
             </div>
             <div class="footer-column"><h2>Product</h2><a href="#features">Features</a><a href="#markets">Markets</a><a href="#pricing">Pricing</a><a href="#learn">How it works</a></div>
             <div class="footer-column"><h2>Resources</h2><a href="#learn">Learn</a><a href="#faq">FAQs</a><a href="#markets">Market snapshot</a></div>
-            <div class="footer-column"><h2>Company</h2><a href="mailto:financecandleservice@gmail.com">Contact support</a><a href="#top">About financeCandle</a></div>
+            <div class="footer-column"><h2>Company</h2><a href="mailto:financecandleservice@gmail.com">Contact Us</a><span class="footer-policy-status">About Us — content pending</span></div>
             <div class="footer-column"><h2>Legal</h2><a href="{{ terms_url }}">Terms of Use</a><a href="#risk-disclosure">Disclaimer</a><span class="footer-policy-status">Privacy Policy — content pending</span><span class="footer-policy-status">Refund Policy — content pending</span></div>
         </div>
         <div class="footer-bottom" id="legal-links"><span>© 2026 financeCandle. All rights reserved.</span><span><a href="{{ terms_url }}">Terms of Use</a><a href="#risk-disclosure">Disclaimer</a></span></div>

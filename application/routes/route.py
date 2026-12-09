@@ -25,6 +25,18 @@ from application.constants import PERSONAS, get_persona
 
 # ---------- Helpers ----------
 
+@app.before_request
+def _redirect_to_canonical_host():
+    """Redirect the bare domain to the canonical www host permanently."""
+    host = (request.host or "").strip().lower()
+    hostname = host.split(":", 1)[0]
+    if hostname == "financecandle.com":
+        target = PUBLIC_SITE_URL + request.full_path
+        if target.endswith("?"):
+            target = target[:-1]
+        return redirect(target, code=308)
+    return None
+
 def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
